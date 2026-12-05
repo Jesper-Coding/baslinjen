@@ -9,10 +9,10 @@ const scope = self as unknown as {
 
 scope.onmessage = (event) => {
   const { code, fnName, cases } = event.data;
-  try {
-    scope.postMessage({ grade: runUserFunction(code, fnName, cases) });
-  } catch (error) {
-    const detail = error instanceof Error ? error.message : "Okänt fel";
-    scope.postMessage({ grade: { ok: false, message: detail, results: [], logs: [] } });
-  }
+  void runUserFunction(code, fnName, cases)
+    .then((grade) => scope.postMessage({ grade }))
+    .catch((error: unknown) => {
+      const detail = error instanceof Error ? error.message : "Okänt fel";
+      scope.postMessage({ grade: { ok: false, message: detail, results: [], logs: [] } });
+    });
 };

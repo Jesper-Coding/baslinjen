@@ -1,4 +1,5 @@
 import type { ChoiceExercise, Lesson, Question } from "./types";
+import { moreAiLessons, moreAiQuestions, moreChoiceExercises } from "./ai-more";
 
 export const choiceExercises: ChoiceExercise[] = [
   {
@@ -368,6 +369,7 @@ export const aiLessons: Lesson[] = [
   {
     id: "ai-modell",
     trackId: "ai",
+    level: "nyborjare",
     title: "Vad en språkmodell gör",
     minutes: 6,
     lede: "Den skriver trolig text. Den slår inte upp er reskontra.",
@@ -396,6 +398,7 @@ export const aiLessons: Lesson[] = [
   {
     id: "ai-prompt",
     trackId: "ai",
+    level: "nyborjare",
     title: "Skriv en prompt som går att granska",
     minutes: 6,
     lede: "Roll, underlag, exempel och en kontroll. Då har du något att jämföra svaret med.",
@@ -430,6 +433,7 @@ export const aiLessons: Lesson[] = [
   {
     id: "ai-ekonomi",
     trackId: "ai",
+    level: "nyborjare",
     title: "AI i ekonomiarbetet",
     minutes: 7,
     lede: "Utkast, formler och frågor är användbara. Bokföring och belopp kräver underlaget.",
@@ -462,6 +466,7 @@ export const aiLessons: Lesson[] = [
   {
     id: "ai-ansvar",
     trackId: "ai",
+    level: "mellan",
     title: "Ansvar, uppgifter och regler",
     minutes: 7,
     lede: "Du står för det som bokförs och skickas. Verktyget är inte en part i föreningen.",
@@ -495,6 +500,7 @@ export const aiLessons: Lesson[] = [
   {
     id: "ai-agenter",
     trackId: "ai",
+    level: "mellan",
     title: "Agenter och automatisering",
     minutes: 5,
     lede: "En agent kan göra flera steg med verktyg. Felet kan då bli en handling, inte bara en mening.",
@@ -524,4 +530,8 @@ export const aiLessons: Lesson[] = [
     choiceIds: ["ai-val-agent"],
     questionIds: ["q-ai-ag-1", "q-ai-ag-2", "q-ai-ag-3"],
   },
+  ...moreAiLessons,
 ];
+
+choiceExercises.push(...moreChoiceExercises);
+aiQuestions.push(...moreAiQuestions);

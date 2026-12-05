@@ -1,6 +1,6 @@
 # Baslinjen
 
-En svensk övningsbok för den som går från förvaltningsadministration mot systemekonom. Fem spår, korta lektioner och ingen inloggning:
+En svensk övningsbok för den som går från förvaltningsadministration mot systemekonom. Fem spår, från nybörjare till avancerad, och ingen inloggning:
 
 - **SQL** mot en påhittad databas med bostadsrättsföreningar, avgifter, fakturor, lägenheter och medlemmar. Frågorna körs i webbläsaren med SQLite (sql.js) och rättas genom att resultatet jämförs med facit.
 - **Programmering** i JavaScript: variabler, villkor, loopar, listor och funktioner, med koppling till ekonomirutiner.
@@ -29,7 +29,7 @@ npm run build
 npm run preview
 ```
 
-`npm test` kontrollerar att lösningarna ger rätt SQL-resultat, att startkoden inte redan är rätt, att bokföringsövningarna balanserar och att varje spår har minst fyra lektioner med quiz.
+`npm test` kontrollerar att lösningarna ger rätt SQL-resultat, att startkoden inte redan är rätt, att bokföringsövningarna balanserar och att varje spår har minst tio lektioner med quiz på nivåerna nybörjare, mellan och avancerad.
 
 ## Offline och hemskärm
 

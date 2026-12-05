@@ -34,12 +34,18 @@ function check(name: string, ok: boolean, detail = "") {
   }
 }
 
+const levelIds = ["nyborjare", "mellan", "avancerad"];
+
 for (const track of tracks) {
   const list = lessonsFor(track.id);
-  check(`${track.id} har minst 4 lektioner`, list.length >= 4, String(list.length));
+  check(`${track.id} har minst 10 lektioner`, list.length >= 10, String(list.length));
   check(
     `${track.id} lektioner har quiz`,
     list.every((lesson) => lesson.questionIds.length >= 3),
+  );
+  check(
+    `${track.id} har tre nivåer`,
+    levelIds.every((level) => list.some((lesson) => lesson.level === level)),
   );
 }
 
@@ -85,9 +91,9 @@ for (const exercise of sqlExercises) {
 }
 
 for (const exercise of codeExercises) {
-  const good = runUserFunction(exercise.solution, exercise.fnName, exercise.cases);
+  const good = await runUserFunction(exercise.solution, exercise.fnName, exercise.cases);
   check(`kod lösning ${exercise.id}`, good.ok, good.message);
-  const bad = runUserFunction(exercise.starter, exercise.fnName, exercise.cases);
+  const bad = await runUserFunction(exercise.starter, exercise.fnName, exercise.cases);
   check(`kod start fel ${exercise.id}`, !bad.ok, bad.message);
 }
 

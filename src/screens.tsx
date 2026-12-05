@@ -7,19 +7,48 @@ import {
   lessonById,
   lessons,
   lessonsFor,
+  levels,
   questions,
   sources,
   sqlById,
   trackById,
   tracks,
 } from "./content/index";
-import type { TrackId } from "./content/types";
+import type { Lesson, TrackId } from "./content/types";
+import type { ProgressState } from "./progress";
 import { ChoiceCard, CodeExerciseCard, FreeSql, JournalCard, Quiz, SqlExerciseCard } from "./labs";
 import { lessonStats, useProgress, visibleStreak, resetProgress } from "./progress";
 import { Blocks } from "./text";
 import { formatSwedishDate } from "./lib/dates";
 
 const trackIds: TrackId[] = ["sql", "programmering", "redovisning", "analys", "ai"];
+
+function levelTitle(id: Lesson["level"]): string {
+  return levels.find((level) => level.id === id)?.title ?? id;
+}
+
+function LevelMeters({ list, progress }: { list: Lesson[]; progress: ProgressState }) {
+  return (
+    <ul className="level-meters">
+      {levels.map((level) => {
+        const items = list.filter((lesson) => lesson.level === level.id);
+        const done = items.filter((lesson) => lessonStats(lesson, progress).complete).length;
+        const pct = items.length === 0 ? 0 : Math.round((done / items.length) * 100);
+        return (
+          <li key={level.id}>
+            <span>{level.title}</span>
+            <span className="bar" aria-hidden="true">
+              <span style={{ width: `${pct}%` }} />
+            </span>
+            <span className="meta">
+              {done}/{items.length}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 export function Dashboard() {
   const progress = useProgress();
@@ -65,6 +94,7 @@ export function Dashboard() {
               <p className="meta">
                 {complete} av {list.length} lektioner
               </p>
+              <LevelMeters list={list} progress={progress} />
             </a>
           );
         })}
@@ -85,35 +115,66 @@ export function TrackScreen({ trackId }: { trackId: string }) {
     );
   }
   const list = lessonsFor(track.id);
+  const done = list.filter((lesson) => lessonStats(lesson, progress).complete).length;
   return (
-    <div className="stack">
+    <div className={`stack track-${track.id}`}>
       <p className="kicker">{track.kicker}</p>
       <h1>{track.title}</h1>
       <p className="lede">{track.blurb}</p>
+      <p className="muted">
+        {done} av {list.length} lektioner klara. Nivån är klar när varje lektion i den är klar.
+      </p>
+      <LevelMeters list={list} progress={progress} />
       {track.id === "sql" || track.id === "ai" ? (
         <p className="note">Alla föreningar, namn och belopp i exemplen är påhittade.</p>
       ) : null}
-      <ol className="lesson-list">
-        {list.map((lesson, index) => {
-          const stats = lessonStats(lesson, progress);
-          return (
-            <li key={lesson.id}>
-              <a href={`#/lektion/${lesson.id}`}>
-                <span className="num">{index + 1}</span>
-                <span>
-                  <strong>{lesson.title}</strong>
-                  <span className="muted">
-                    {lesson.minutes} min
-                    {stats.complete ? " · klar" : ""}
-                    {stats.exerciseTotal > 0 ? ` · övning ${stats.exercisesPassed}/${stats.exerciseTotal}` : ""}
-                    {` · quiz ${stats.questionsCorrect}/${stats.questionTotal}`}
-                  </span>
-                </span>
-              </a>
-            </li>
-          );
-        })}
-      </ol>
+      {levels.map((level) => {
+        const items = list.filter((lesson) => lesson.level === level.id);
+        if (items.length === 0) return null;
+        const levelDone = items.filter((lesson) => lessonStats(lesson, progress).complete).length;
+        const start = list.findIndex((lesson) => lesson.id === items[0].id);
+        return (
+          <section key={level.id} className="level-section">
+            <div className="level-head">
+              <h2>{level.title}</h2>
+              <p className="meta">
+                {levelDone === items.length ? "Nivån är klar. " : ""}
+                {levelDone} av {items.length}
+              </p>
+            </div>
+            <p className="muted">{level.text}</p>
+            <ol className="lesson-list" start={start + 1}>
+              {items.map((lesson, index) => {
+                const stats = lessonStats(lesson, progress);
+                return (
+                  <li key={lesson.id}>
+                    <a href={`#/lektion/${lesson.id}`}>
+                      <span className="num">{start + index + 1}</span>
+                      <span>
+                        <strong>{lesson.title}</strong>
+                        <span className="lesson-meta">
+                          <span className={`badge badge-${lesson.level}`}>{level.title}</span>
+                          <span>
+                            {lesson.minutes} min{stats.complete ? " · klar" : ""}
+                          </span>
+                          {stats.exerciseTotal > 0 ? (
+                            <span>
+                              övning {stats.exercisesPassed}/{stats.exerciseTotal}
+                            </span>
+                          ) : null}
+                          <span>
+                            quiz {stats.questionsCorrect}/{stats.questionTotal}
+                          </span>
+                        </span>
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        );
+      })}
       {track.id === "sql" ? <FreeSql /> : null}
     </div>
   );
@@ -140,6 +201,9 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
     <article className="stack lesson">
       <p className="kicker">
         <a href={`#/spar/${lesson.trackId}`}>{track?.title}</a> · {lesson.minutes} minuter
+      </p>
+      <p>
+        <span className={`badge badge-${lesson.level}`}>{levelTitle(lesson.level)}</span>
       </p>
       <h1>{lesson.title}</h1>
       <p className="lede">{lesson.lede}</p>
