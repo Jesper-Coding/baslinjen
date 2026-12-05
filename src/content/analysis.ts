@@ -1,4 +1,5 @@
 import type { Lesson, Question } from "./types";
+import { moreAnalysisLessons, moreAnalysisQuestions } from "./analysis-more";
 
 export const analysisQuestions: Question[] = [
   {
@@ -151,6 +152,7 @@ export const analysisLessons: Lesson[] = [
   {
     id: "an-pivot",
     trackId: "analys",
+    level: "nyborjare",
     title: "Från lista till pivottabell",
     minutes: 5,
     lede: "En pivottabell svarar på hur mycket, per grupp, utan att du skriver om källraderna.",
@@ -182,6 +184,7 @@ export const analysisLessons: Lesson[] = [
   {
     id: "an-modell",
     trackId: "analys",
+    level: "nyborjare",
     title: "Datamodell: fakta och dimensioner",
     minutes: 6,
     lede: "En modell skiljer det som händer från det som beskriver det.",
@@ -208,6 +211,7 @@ export const analysisLessons: Lesson[] = [
   {
     id: "an-matt",
     trackId: "analys",
+    level: "nyborjare",
     title: "Mått som följer filtret",
     minutes: 6,
     lede: "Ett mått är en formel som räknas om när du filtrerar, inte ett tal som klistrats in i cellen.",
@@ -235,6 +239,7 @@ export const analysisLessons: Lesson[] = [
   {
     id: "an-uppfoljning",
     trackId: "analys",
+    level: "nyborjare",
     title: "Från utdrag till månadsuppföljning",
     minutes: 6,
     lede: "Systemekonomen äger kedjan: utdrag, kontroll, modell, och en siffra någon annan kan uppdatera.",
@@ -263,4 +268,7 @@ export const analysisLessons: Lesson[] = [
     ],
     questionIds: ["q-upp-1", "q-upp-2", "q-upp-3"],
   },
+  ...moreAnalysisLessons,
 ];
+
+analysisQuestions.push(...moreAnalysisQuestions);

@@ -1,4 +1,5 @@
 import type { Lesson, Question, SqlExercise } from "./types";
+import { moreSqlExercises, moreSqlLessons, moreSqlQuestions } from "./sql-more";
 
 export const sqlExercises: SqlExercise[] = [
   {
@@ -399,6 +400,7 @@ export const sqlLessons: Lesson[] = [
   {
     id: "sql-select",
     trackId: "sql",
+    level: "nyborjare",
     title: "Hämta rader med SELECT",
     minutes: 5,
     lede: "SELECT läser data. Den ändrar ingenting.",
@@ -440,6 +442,7 @@ export const sqlLessons: Lesson[] = [
   {
     id: "sql-where",
     trackId: "sql",
+    level: "nyborjare",
     title: "Filtrera med WHERE",
     minutes: 5,
     lede: "WHERE behåller bara raderna som uppfyller villkoret.",
@@ -473,6 +476,7 @@ export const sqlLessons: Lesson[] = [
   {
     id: "sql-order",
     trackId: "sql",
+    level: "nyborjare",
     title: "Sortera med ORDER BY",
     minutes: 4,
     lede: "ORDER BY ändrar ordningen, inte vilka rader som finns med.",
@@ -504,6 +508,7 @@ export const sqlLessons: Lesson[] = [
   {
     id: "sql-agg",
     trackId: "sql",
+    level: "nyborjare",
     title: "Räkna med COUNT, SUM och AVG",
     minutes: 6,
     lede: "Tre funktioner räcker långt: antal, summa och snitt.",
@@ -540,6 +545,7 @@ export const sqlLessons: Lesson[] = [
   {
     id: "sql-group",
     trackId: "sql",
+    level: "mellan",
     title: "En rad per grupp med GROUP BY",
     minutes: 6,
     lede: "GROUP BY delar upp summan: en rad per förening, status eller månad.",
@@ -573,6 +579,7 @@ export const sqlLessons: Lesson[] = [
   {
     id: "sql-having",
     trackId: "sql",
+    level: "mellan",
     title: "Filtrera grupper med HAVING",
     minutes: 5,
     lede: "WHERE filtrerar rader. HAVING filtrerar färdiga grupper.",
@@ -601,6 +608,7 @@ export const sqlLessons: Lesson[] = [
   {
     id: "sql-join",
     trackId: "sql",
+    level: "mellan",
     title: "Koppla tabeller med JOIN",
     minutes: 7,
     lede: "Namnet ligger i en tabell och beloppet i en annan. JOIN för ihop dem.",
@@ -631,4 +639,8 @@ export const sqlLessons: Lesson[] = [
     sqlExerciseIds: ["sql-join-medlem", "sql-join-obetalt", "sql-left"],
     questionIds: ["q-sql-join-1", "q-sql-join-2", "q-sql-join-3"],
   },
+  ...moreSqlLessons,
 ];
+
+sqlExercises.push(...moreSqlExercises);
+sqlQuestions.push(...moreSqlQuestions);

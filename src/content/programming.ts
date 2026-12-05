@@ -1,4 +1,5 @@
 import type { CodeExercise, Lesson, Question } from "./types";
+import { moreCodeExercises, moreProgrammingLessons, moreProgrammingQuestions } from "./programming-more";
 
 export const codeExercises: CodeExercise[] = [
   {
@@ -338,6 +339,7 @@ export const programmingLessons: Lesson[] = [
   {
     id: "prog-variabler",
     trackId: "programmering",
+    level: "nyborjare",
     title: "Variabler och enkla tal",
     minutes: 5,
     lede: "En variabel är ett namn på ett värde, så att du kan räkna i steg.",
@@ -372,6 +374,7 @@ export const programmingLessons: Lesson[] = [
   {
     id: "prog-villkor",
     trackId: "programmering",
+    level: "nyborjare",
     title: "Välj väg med if",
     minutes: 5,
     lede: "if är en regel: om det här är sant, gör det här.",
@@ -404,6 +407,7 @@ export const programmingLessons: Lesson[] = [
   {
     id: "prog-loopar",
     trackId: "programmering",
+    level: "nyborjare",
     title: "Loopar: en gång per rad",
     minutes: 6,
     lede: "En loop går igenom en lista så att du slipper skriva samma rad hundra gånger.",
@@ -432,6 +436,7 @@ export const programmingLessons: Lesson[] = [
   {
     id: "prog-listor",
     trackId: "programmering",
+    level: "nyborjare",
     title: "Listor och fält",
     minutes: 6,
     lede: "En lista samlar flera värden. Ett objekt samlar fält på en rad.",
@@ -460,6 +465,7 @@ export const programmingLessons: Lesson[] = [
   {
     id: "prog-funktioner",
     trackId: "programmering",
+    level: "nyborjare",
     title: "Funktioner du kan testa",
     minutes: 6,
     lede: "En funktion har ett namn, tar emot värden och lämnar tillbaka ett svar.",
@@ -481,4 +487,8 @@ export const programmingLessons: Lesson[] = [
     codeExerciseIds: ["code-snitt", "code-kvm"],
     questionIds: ["q-prog-fn-1", "q-prog-fn-2", "q-prog-fn-3"],
   },
+  ...moreProgrammingLessons,
 ];
+
+codeExercises.push(...moreCodeExercises);
+programmingQuestions.push(...moreProgrammingQuestions);

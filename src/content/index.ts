@@ -3,7 +3,13 @@ import { aiLessons, aiQuestions, choiceExercises } from "./ai";
 import { analysisLessons, analysisQuestions } from "./analysis";
 import { codeExercises, programmingLessons, programmingQuestions } from "./programming";
 import { sqlExercises, sqlLessons, sqlQuestions } from "./sql";
-import type { ChoiceExercise, CodeExercise, JournalExercise, Lesson, Question, SqlExercise, Track, TrackId } from "./types";
+import type { ChoiceExercise, CodeExercise, JournalExercise, Lesson, LevelId, Question, SqlExercise, Track, TrackId } from "./types";
+
+export const levels: { id: LevelId; title: string; text: string }[] = [
+  { id: "nyborjare", title: "Nybörjare", text: "Grunderna. Börja här om spåret är nytt." },
+  { id: "mellan", title: "Mellan", text: "Fler villkor, vanliga fel och större exempel." },
+  { id: "avancerad", title: "Avancerad", text: "Helheter, fallgropar och sådant du granskar innan någon annan litar på siffran." },
+];
 
 export const tracks: Track[] = [
   {
@@ -132,5 +138,21 @@ export const sources = [
   {
     title: "Personuppgifter",
     detail: "Dataskyddsförordningen. Personnummer är en personuppgift men inte automatiskt en känslig uppgift enligt den särskilda listan. Övningarna använder påhittade uppgifter.",
+  },
+  {
+    title: "BAS 2026, senare lektioner",
+    detail: "Kontonamn i de senare redovisningslektionerna är hämtade ur BAS-kontoplanen 2026, bland annat 1119, 1220, 1229, 1460, 2083, 2088, 2091, 2099, 2512, 2611, 2621, 2631, 2641, 2650, 2892, 3001–3004, 3911, 4010, 4960, 5170, 7821, 7832, 8910 och 8999. 2087 är bunden överkursfond, inte underhållsfonden.",
+  },
+  {
+    title: "K3 för bostadsrättsförening",
+    detail: "Bokföringsnämnden: alla bostadsrättsföreningar upprättar årsredovisning enligt K3 (BFNAR 2012:1) för räkenskapsår som inleds efter den 31 december 2025. Kapitel 38 har särskilda regler för föreningen, bland annat nyckeltal, kassaflöde och att reservering till underhållsfond är en omföring inom eget kapital.",
+  },
+  {
+    title: "Nyckeltal och kassaflöde",
+    detail: "Årsredovisningslagen 6 kap. 3 a § och 2 kap. 1 §: en bostadsrättsförenings årsredovisning ska innehålla en kassaflödesanalys och upplysningar om bland annat årsavgift per kvadratmeter, skuldsättning, sparande, räntekänslighet och energikostnad. Beräkningarna i lektionen följer K3 kapitel 38.",
+  },
+  {
+    title: "Bolagsskatt",
+    detail: "Skatteverket: statlig inkomstskatt för juridiska personer är 20,6 procent. Övningen bokför skatten i ett påhittat aktiebolag. En bostadsrättsförening som är privatbostadsföretag är inskränkt skattskyldig, och den bedömningen görs inte i övningen.",
   },
 ];

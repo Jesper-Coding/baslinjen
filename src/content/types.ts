@@ -1,5 +1,7 @@
 export type TrackId = "sql" | "programmering" | "redovisning" | "analys" | "ai";
 
+export type LevelId = "nyborjare" | "mellan" | "avancerad";
+
 export type Block =
   | { t: "p"; text: string }
   | { t: "h"; text: string }
@@ -18,6 +20,7 @@ export type Track = {
 export type Lesson = {
   id: string;
   trackId: TrackId;
+  level: LevelId;
   title: string;
   minutes: number;
   lede: string;

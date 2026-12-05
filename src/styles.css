@@ -217,6 +217,45 @@ html[data-theme="dark"] .track-ai { --track: #b7c0ea; }
 }
 .bar span { display: block; height: 100%; background: var(--track); }
 
+.level-meters { list-style: none; margin: 0.15rem 0 0; padding: 0; display: grid; gap: 0.35rem; }
+.level-meters li {
+  display: grid;
+  grid-template-columns: 5.6rem 1fr auto;
+  gap: 0.4rem;
+  align-items: center;
+  font-size: 0.86rem;
+}
+.level-meters .bar { margin: 0; }
+.level-section { display: grid; gap: 0.45rem; }
+.level-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; }
+.level-head h2 { margin: 0; font-size: 1.45rem; }
+.badge {
+  display: inline-block;
+  margin-right: 0.4rem;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--ink);
+  vertical-align: 0.05em;
+}
+.badge-mellan { background: var(--copper-soft); }
+.badge-avancerad { background: var(--bg-2); border: 1px solid var(--line); }
+.lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.45rem;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.lesson-meta .badge { margin-right: 0; }
+
 .lesson-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
 .lesson-list a {
   display: flex;
@@ -232,13 +271,14 @@ html[data-theme="dark"] .track-ai { --track: #b7c0ea; }
 .lesson-list .num {
   width: 2rem;
   height: 2rem;
+  flex: 0 0 2rem;
   border-radius: 99px;
   display: grid;
   place-items: center;
   background: var(--green-soft);
   font-variant-numeric: tabular-nums;
 }
-.lesson-list a span { display: grid; }
+.lesson-list a > span { display: grid; }
 .lesson-list strong { font-size: 1.05rem; }
 
 .prose h2 { margin-top: 1.2rem; }

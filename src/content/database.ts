@@ -116,6 +116,68 @@ INSERT INTO faktura (id, forening_id, leverantor, beskrivning, datum, belopp, mo
   (16, 4, 'Provfiber AB', 'Bredband januari', '2026-01-20', 3600, 25, 'betald'),
   (17, 4, 'Teststäd AB', 'Städning mars', '2026-03-30', 7000, 25, 'betald'),
   (18, 4, 'Fiktiv VVS', 'Radiator', '2026-04-08', 11200, 25, 'obetald');
+
+CREATE TABLE manad (
+  id INTEGER PRIMARY KEY,
+  forening_id INTEGER NOT NULL,
+  ar INTEGER NOT NULL,
+  manad INTEGER NOT NULL,
+  intakt INTEGER NOT NULL,
+  kostnad INTEGER NOT NULL
+);
+
+CREATE TABLE projekt (
+  id INTEGER PRIMARY KEY,
+  forening_id INTEGER NOT NULL,
+  namn TEXT NOT NULL,
+  budget INTEGER NOT NULL,
+  utfall INTEGER,
+  status TEXT NOT NULL
+);
+
+CREATE TABLE avstamning (
+  id INTEGER PRIMARY KEY,
+  forening_id INTEGER NOT NULL,
+  kalla TEXT NOT NULL,
+  belopp INTEGER,
+  status TEXT NOT NULL
+);
+
+INSERT INTO manad (id, forening_id, ar, manad, intakt, kostnad) VALUES
+  (1, 1, 2026, 1, 48000, 41000),
+  (2, 1, 2026, 2, 48000, 39000),
+  (3, 1, 2026, 3, 48000, 52000),
+  (4, 1, 2026, 4, 48500, 44000),
+  (5, 2, 2026, 1, 22000, 18000),
+  (6, 2, 2026, 2, 22000, 17500),
+  (7, 2, 2026, 3, 22000, 19000),
+  (8, 2, 2026, 4, 22000, 21000),
+  (9, 3, 2026, 1, 61000, 54000),
+  (10, 3, 2026, 2, 61000, 58000),
+  (11, 3, 2026, 3, 61000, 70000),
+  (12, 3, 2026, 4, 61000, 49000),
+  (13, 4, 2026, 1, 31000, 25000),
+  (14, 4, 2026, 2, 31000, 26000),
+  (15, 4, 2026, 3, 31500, 24000),
+  (16, 4, 2026, 4, 31500, 27000);
+
+INSERT INTO projekt (id, forening_id, namn, budget, utfall, status) VALUES
+  (1, 1, 'Takfönster', 80000, 76000, 'klart'),
+  (2, 1, 'Tvättstuga', 45000, NULL, 'paus'),
+  (3, 2, 'Cykelrum', 12000, 12000, 'klart'),
+  (4, 3, 'Fasadprov', 200000, 15000, 'pagaende'),
+  (5, 4, 'Portkod', 9000, NULL, 'ejstart'),
+  (6, 3, 'Fasadprov', 0, NULL, 'dubblett');
+
+INSERT INTO avstamning (id, forening_id, kalla, belopp, status) VALUES
+  (1, 1, 'bank', 120000, 'ok'),
+  (2, 1, 'reskontra', 120000, 'ok'),
+  (3, 2, 'bank', NULL, 'saknas'),
+  (4, 2, 'reskontra', 40000, 'ok'),
+  (5, 3, 'bank', 90000, 'ok'),
+  (6, 3, 'reskontra', 88000, 'diff'),
+  (7, 4, 'bank', 50000, 'ok'),
+  (8, 4, 'bank', 50000, 'dubblett');
 `;
 
 export const TABLES: { name: string; columns: string; about: string }[] = [
@@ -143,5 +205,20 @@ export const TABLES: { name: string; columns: string; about: string }[] = [
     name: "faktura",
     columns: "id, forening_id, leverantor, beskrivning, datum, belopp, moms_procent, status",
     about: "Leverantörsfakturor i hela kronor. moms_procent är 25 eller 0.",
+  },
+  {
+    name: "manad",
+    columns: "id, forening_id, ar, manad, intakt, kostnad",
+    about: "Fyra månader 2026 per förening. Intäkt och kostnad i hela kronor, för fönsterfunktioner och CTE.",
+  },
+  {
+    name: "projekt",
+    columns: "id, forening_id, namn, budget, utfall, status",
+    about: "Påhittade projekt. utfall kan vara NULL, alltså ännu inget utfall. Ett namn är dubblerat med flit.",
+  },
+  {
+    name: "avstamning",
+    columns: "id, forening_id, kalla, belopp, status",
+    about: "Påhittade avstämningsrader. Ett belopp saknas och en bankrad är dubblerad.",
   },
 ];

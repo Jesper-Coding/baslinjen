@@ -1,4 +1,10 @@
 import type { JournalExercise, Lesson, Question } from "./types";
+import {
+  accountingAdvancedLessons,
+  accountingMellanLessons,
+  moreAccountingQuestions,
+  moreJournals,
+} from "./accounting-more";
 
 const bank = { id: "1930", label: "1930 Företagskonto" };
 const lev = { id: "2440", label: "2440 Leverantörsskulder" };
@@ -393,6 +399,7 @@ export const accountingLessons: Lesson[] = [
   {
     id: "red-debet",
     trackId: "redovisning",
+    level: "nyborjare",
     title: "Debet, kredit och lika belopp",
     minutes: 6,
     lede: "Varje affärshändelse bokförs på minst två konton, och sidorna ska vara lika.",
@@ -425,6 +432,7 @@ export const accountingLessons: Lesson[] = [
   {
     id: "red-bas",
     trackId: "redovisning",
+    level: "nyborjare",
     title: "BAS-kontoplanen",
     minutes: 6,
     lede: "BAS är den vanliga svenska kontoplanen. Första siffran talar om vad kontot är.",
@@ -464,6 +472,7 @@ export const accountingLessons: Lesson[] = [
   {
     id: "red-ver",
     trackId: "redovisning",
+    level: "nyborjare",
     title: "Verifikationer",
     minutes: 5,
     lede: "Ingen bokföringspost utan ett underlag som går att följa.",
@@ -494,6 +503,7 @@ export const accountingLessons: Lesson[] = [
   {
     id: "red-moms",
     trackId: "redovisning",
+    level: "nyborjare",
     title: "Moms: 25, 12 och 6 procent",
     minutes: 7,
     lede: "Moms är inte en kostnad i den momspliktiga affären. Den är en skuld eller en fordran mot staten.",
@@ -531,6 +541,7 @@ export const accountingLessons: Lesson[] = [
   {
     id: "red-period",
     trackId: "redovisning",
+    level: "mellan",
     title: "Periodisering",
     minutes: 6,
     lede: "Kostnad och intäkt ska ligga i den period de hör till, inte bara i den månad pengarna rör sig.",
@@ -564,6 +575,7 @@ export const accountingLessons: Lesson[] = [
   {
     id: "red-reskontra",
     trackId: "redovisning",
+    level: "mellan",
     title: "Reskontra och avstämning",
     minutes: 6,
     lede: "Huvudboken visar summan. Reskontran visar vilka poster summan består av.",
@@ -590,6 +602,7 @@ export const accountingLessons: Lesson[] = [
   {
     id: "red-bokslut",
     trackId: "redovisning",
+    level: "avancerad",
     title: "Bokslut, kort",
     minutes: 6,
     lede: "Bokslutet samlar året: stäm av, periodisera, skriv årsredovisning.",
@@ -607,15 +620,22 @@ export const accountingLessons: Lesson[] = [
         items: [
           "Stäm av bank, reskontror och moms.",
           "Periodisera det som hör till ett annat år.",
-          "Bokför avskrivningar. Under K3 delas en byggnad ofta i komponenter, till exempel tak och stammar, som skrivs av var för sig efter sin nyttjandeperiod. Nyttjandeperioden är en bedömning, inte ett tal som lagen listar.",
-          "Årsredovisningen innehåller förvaltningsberättelse, resultaträkning, balansräkning och noter. Större företag har också kassaflödesanalys. Anta inte att varje förening har samma bilagekrav utan att läsa K3 och årsredovisningslagen.",
+          "Bokför avskrivningar. Under K3 delas en byggnad i betydande komponenter, till exempel tak och stammar, som skrivs av var för sig efter sin nyttjandeperiod. Nyttjandeperioden är en bedömning, inte ett tal som lagen listar.",
+          "Årsredovisningen innehåller förvaltningsberättelse, resultaträkning, balansräkning och noter. För en bostadsrättsförening ska det även ingå en kassaflödesanalys, enligt 2 kap. 1 § årsredovisningslagen. Hur raderna ställs upp styrs av K3.",
         ],
       },
       {
         t: "note",
-        text: "Årets resultat samlas under året ofta mot 2099 och förs efter beslut över i eget kapital, till exempel 2091. I en bostadsrättsförening finns dessutom medlemsinsatser, 2083, och fonder enligt stadgarna. Följ föreningens eget kapitalavsnitt. Kopiera inte ett aktiebolags bokslut rakt av.",
+        text: "Årets resultat samlas under året ofta mot 2099 och förs efter beslut över i eget kapital, till exempel 2091. I en bostadsrättsförening finns dessutom medlemsinsatser, 2083, och fond för yttre underhåll, 2088. Följ föreningens eget kapitalavsnitt. Kopiera inte ett aktiebolags bokslut rakt av. Lektionerna efter den här tar isär resultat, balans, kassaflöde, nyckeltal och föreningens egna poster.",
       },
     ],
     questionIds: ["q-bok-1", "q-bok-2", "q-bok-3"],
   },
 ];
+
+const bokslutLesson = accountingLessons.pop();
+accountingLessons.push(...accountingMellanLessons);
+if (bokslutLesson) accountingLessons.push(bokslutLesson);
+accountingLessons.push(...accountingAdvancedLessons);
+accountingQuestions.push(...moreAccountingQuestions);
+journalExercises.push(...moreJournals);

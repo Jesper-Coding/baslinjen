@@ -41,7 +41,23 @@ function preview(value: unknown): string {
   }
 }
 
-export function runUserFunction(code: string, fnName: string, cases: CodeCase[]): CodeGrade {
+function withTimeout<T>(work: Promise<T>, ms: number): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("Tiden tog slut")), ms);
+    work.then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (error) => {
+        clearTimeout(timer);
+        reject(error instanceof Error ? error : new Error(String(error)));
+      },
+    );
+  });
+}
+
+export async function runUserFunction(code: string, fnName: string, cases: CodeCase[]): Promise<CodeGrade> {
   if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(fnName)) {
     return { ok: false, message: "Ogiltigt funktionsnamn.", results: [], logs: [] };
   }
@@ -63,16 +79,17 @@ export function runUserFunction(code: string, fnName: string, cases: CodeCase[])
     return { ok: false, message: `Koden gick inte att läsa: ${detail}`, results: [], logs };
   }
 
-  const results: CaseResult[] = cases.map((testCase) => {
+  const results: CaseResult[] = [];
+  for (const testCase of cases) {
     try {
-      const actual = fn(...testCase.args);
+      const actual = await withTimeout(Promise.resolve(fn(...testCase.args)), 400);
       const pass = deepEqual(actual, testCase.expected);
-      return { label: testCase.label, pass, actual, expected: testCase.expected };
+      results.push({ label: testCase.label, pass, actual, expected: testCase.expected });
     } catch (error) {
       const detail = error instanceof Error ? error.message : "Okänt fel";
-      return { label: testCase.label, pass: false, actual: undefined, expected: testCase.expected, error: detail };
+      results.push({ label: testCase.label, pass: false, actual: undefined, expected: testCase.expected, error: detail });
     }
-  });
+  }
 
   const passed = results.filter((result) => result.pass).length;
   const ok = results.length > 0 && passed === results.length;
