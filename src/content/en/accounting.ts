@@ -79,7 +79,7 @@ export const journalExercisesEn: Record<string, JournalText> = {
     prompt:
       "4,500 kr is paid into the business account for a domestic sale that is exempt from VAT. Use 3004. No VAT line.",
     explanation:
-      "The bank increases with a debit and the VAT-free revenue increases with a credit on 3004. A housing cooperative's annual fee (årsavgift) is normally also exempt from VAT, but which revenue account the cooperative uses is set out in its own chart of accounts. It may be an account in group 3910 instead of 3004.",
+      "The bank increases with a debit and the VAT-free revenue increases with a credit on 3004. The example can be an exempt service, for example insurance, in a service company. A housing cooperative's annual fee (årsavgift) is normally also exempt from VAT, but which revenue account the cooperative uses is set out in its own chart of accounts. It may be an account in group 3910 instead of 3004.",
     accountLabels: [bank, forsFri, fors25, utMoms, kund],
   },
   "j-forut": {
@@ -87,7 +87,7 @@ export const journalExercisesEn: Record<string, JournalText> = {
     prompt:
       "An insurance premium of 12,000 kr is paid from the business account in January and covers the whole year. Do not book it as a cost yet. Record it as a prepaid expense.",
     explanation:
-      "1730 is an asset: the cooperative has paid for cover it has not yet used. The cost is spread over the year in the next step. The premium in the example has no VAT, which fits with insurance services normally being exempt from VAT.",
+      "1730 is an asset: the company has paid for cover it has not yet used. The cost is spread over the year in the next step. The premium in the example has no VAT, which fits with insurance services normally being exempt from VAT. The same account is used in a retailer, a service company and a cooperative.",
     accountLabels: [forut, bank, forsakring, lev, inMoms],
   },
   "j-manad": {
@@ -141,9 +141,9 @@ export const journalExercisesEn: Record<string, JournalText> = {
   "j-skatt": {
     title: "Estimated corporate tax",
     prompt:
-      "Exempelboden AB has taxable income of 100,000 kr. Corporate tax is 20.6 percent. Book the tax. This is a limited company (aktiebolag), not a housing cooperative.",
+      "Exempelboden AB, a fictional retailer, has taxable income of 100,000 kr. Corporate tax is 20.6 percent. Book the tax. This is a limited company (aktiebolag). A sole trader and a housing cooperative that is a private housing company do not book the tax this way.",
     explanation:
-      "20.6 percent of 100,000 kr is 20,600 kr. The cost is 8910. The liability is 2512 until it is paid. A cooperative that is a private housing company (privatbostadsföretag) does not book tax on the member fees this way.",
+      "20.6 percent of 100,000 kr is 20,600 kr. The cost is 8910. The liability is 2512 until it is paid. A cooperative that is a private housing company (privatbostadsföretag) does not book tax on the member fees this way. A sole trader does not pay corporate tax. The owner is taxed on the surplus.",
     accountLabels: [skatt, skuld],
   },
   "j-fond": {
@@ -157,7 +157,7 @@ export const journalExercisesEn: Record<string, JournalText> = {
   "j-komponent": {
     title: "Depreciation of a building",
     prompt:
-      "A fictional cooperative depreciates a component by 80,000 kr for the year. Book the depreciation of the building. The acquisition cost on 1110 must stay as it is.",
+      "A fictional property company, a limited company that applies K3, depreciates a component by 80,000 kr for the year. The same entry is used in a housing cooperative. Book the depreciation of the building. The acquisition cost on 1110 must stay as it is.",
     explanation:
       "The cost is 7821. Accumulated depreciation of buildings is 1119. In a fixed-asset register the amount is allocated to the components. The BAS account 1119 can be the common contra account even when the components are tracked separately.",
     accountLabels: [byggAv, byggAck],
@@ -323,7 +323,7 @@ export const accountingQuestionsEn: Record<string, QuestionText> = {
       "The cost belongs to the year the work relates to. 6420 is debited and 2992 Estimated audit fee (Beräknat arvode för revision) is credited until the invoice arrives.",
   },
   "q-per-3": {
-    prompt: "Members paid January's fee already in December. Where does the amount belong in December?",
+    prompt: "A customer paid January's service fee already in December. Where does the amount belong in December?",
     choices: [
       { id: "a", text: "As deferred income, a liability, until January comes." },
       { id: "b", text: "As the whole year's revenue in December." },
@@ -331,7 +331,7 @@ export const accountingQuestionsEn: Record<string, QuestionText> = {
       { id: "d", text: "It should not be booked until the board says so in March." },
     ],
     explanation:
-      "The money has arrived, but the revenue relates to January. BAS has 2970 Deferred income (Förutbetalda intäkter), with the sub-account 2972 Prepaid membership fees (Förutbetalda medlemsavgifter). It is reduced when the period arrives.",
+      "The money has arrived, but the revenue relates to January. The BAS group is 2970 Deferred income (Förutbetalda intäkter). A service company can use the group account. 2972 Prepaid membership fees (Förutbetalda medlemsavgifter) is the subaccount when it is a housing cooperative's fee. The liability is reduced when the period arrives.",
   },
   "q-res-1": {
     prompt: "What is the accounts receivable ledger (kundreskontra)?",
@@ -368,26 +368,26 @@ export const accountingQuestionsEn: Record<string, QuestionText> = {
       "Every item on the bank statement must be traceable in the books, and the other way round. Outstanding payments explain a temporary difference. An unexplained difference is an error.",
   },
   "q-bok-1": {
-    prompt: "How does a housing cooperative (bostadsrättsförening) close its financial year?",
+    prompt: "How does a limited company close its financial year, compared with a small sole trader?",
     choices: [
-      { id: "a", text: "With an annual report (årsredovisning). An economic association must always prepare one." },
-      { id: "b", text: "With simplified year-end accounts (förenklat årsbokslut), like a small sole trader." },
-      { id: "c", text: "It does not need to close the books if the fees are unchanged." },
+      { id: "a", text: "The limited company prepares an annual report (årsredovisning). A small sole trader below the Bookkeeping Act's turnover threshold may use simplified annual accounts (förenklat årsbokslut). An economic association, for example a housing cooperative, also prepares an annual report." },
+      { id: "b", text: "Everyone, including the large limited company, uses simplified annual accounts." },
+      { id: "c", text: "The limited company does not need to close the books if turnover is unchanged." },
       { id: "d", text: "Only with a VAT return." },
     ],
     explanation:
-      "The Swedish Accounting Standards Board (Bokföringsnämnden) explains that a housing cooperative must keep books and prepare an annual report for every financial year. This follows from it being an economic association (ekonomisk förening).",
+      "Limited companies and economic associations close with an annual report. Simplified annual accounts are an exception for a small sole trader below the threshold in the Bookkeeping Act. The threshold has long been 3 million kronor. Check the amount for the year you are closing.",
   },
   "q-bok-2": {
-    prompt: "Which framework must a housing cooperative use for financial years beginning after 31 December 2025?",
+    prompt: "Which framework must a housing cooperative use for financial years beginning after 31 December 2025, and what may a smaller limited company choose?",
     choices: [
-      { id: "a", text: "K3, BFNAR 2012:1." },
-      { id: "b", text: "K2, even if the year begins in 2026." },
+      { id: "a", text: "The cooperative must use K3, BFNAR 2012:1. A smaller unlisted limited company may often choose K2 or K3. BAS is the chart of accounts, not the framework." },
+      { id: "b", text: "K2 for the cooperative, even if the year begins in 2026." },
       { id: "c", text: "No K framework. BAS is enough as a framework." },
       { id: "d", text: "Only the statutes, not the Annual Accounts Act (årsredovisningslagen)." },
     ],
     explanation:
-      "The Swedish Accounting Standards Board (Bokföringsnämnden) states that every housing cooperative must prepare its annual report under K3 for financial years beginning after 31 December 2025. BAS is the chart of accounts, not the framework for the annual report.",
+      "The Swedish Accounting Standards Board (Bokföringsnämnden) states that every housing cooperative must prepare its annual report under K3 for financial years beginning after 31 December 2025. A smaller unlisted limited company may often choose K2, BFNAR 2016:10, or K3. BAS is the chart of accounts, not the framework.",
   },
   "q-bok-3": {
     prompt:
@@ -547,7 +547,7 @@ export const accountingQuestionsEn: Record<string, QuestionText> = {
       { id: "d", text: "The boxes on the VAT return." },
     ],
     explanation:
-      "The three parts separate operations from purchases of assets and from borrowing and repayments. A housing cooperative's annual report must include the statement, under chapter 2, section 1 of the Annual Accounts Act (2 kap. 1 § årsredovisningslagen).",
+      "The three parts separate operations from purchases of assets and from borrowing and repayments. A larger company and a housing cooperative must include the statement in the annual report, under chapter 2, section 1 of the Annual Accounts Act (2 kap. 1 § årsredovisningslagen). A small company on K2 does not always have that requirement.",
   },
   "q-kassa-2": {
     prompt:
@@ -583,7 +583,7 @@ export const accountingQuestionsEn: Record<string, QuestionText> = {
       { id: "d", text: "200,000 kr." },
     ],
     explanation:
-      "120,000 / 200,000 = 0.60. It is an analysis measure. It does not replace the key ratios (nyckeltal) that the Annual Accounts Act lists for a housing cooperative.",
+      "120,000 / 200,000 = 0.60. It is an analysis measure for any company. It does not replace the key ratios (nyckeltal) that the Annual Accounts Act lists for a housing cooperative.",
   },
   "q-brf-1": {
     prompt: "How is a transfer to the fund for external maintenance (fond för yttre underhåll) reported under K3 chapter 38?",
@@ -633,14 +633,14 @@ export const accountingQuestionsEn: Record<string, QuestionText> = {
     choices: [
       {
         id: "a",
-        text: "Two people approve a payment according to the cooperative's instruction. It is not a requirement tied to a particular amount in the Bookkeeping Act. The law requires that the transaction can be traced and that the voucher has its required information.",
+        text: "Two people approve a payment according to the company's or the cooperative's instruction. It is not a requirement tied to a particular amount in the Bookkeeping Act. The law requires that the transaction can be traced and that the voucher has its required information.",
       },
       { id: "b", text: "The auditor books the invoice." },
       { id: "c", text: "Using 3740 Rounding differences (Öres- och kronutjämning) for a difference of 10,000 kr." },
       { id: "d", text: "The same person both enters the invoice and pays it alone, because it is quicker." },
     ],
     explanation:
-      "The approval instruction (attestinstruktion) is the cooperative's own control. 3740 is for rounding to the krona, not for hiding a reconciliation difference. Someone who can both register and pay without a counter-check is a weak link.",
+      "The approval instruction (attestinstruktion) is the company's or the cooperative's own control. 3740 is for rounding to the krona, not for hiding a reconciliation difference. Someone who can both register and pay without a counter-check is a weak link.",
   },
 };
 
@@ -664,7 +664,7 @@ export const accountingLessonsEn: Record<string, LessonText> = {
       },
       {
         t: "p",
-        text: "If the cooperative pays a debt from the bank, two things decrease: the debt and the money. The debt decreases with a debit. The bank account decreases with a credit. The total on both sides is the same, for example 8,000 kr.",
+        text: "If Exempelboden AB, a fictional retailer, pays a supplier from the bank, two things decrease: the debt and the money. The debt decreases with a debit. The bank account decreases with a credit. The total on both sides is the same, for example 8,000 kr. The same sides apply in a service company, a manufacturer and a sole trader, and also in a housing cooperative (bostadsrättsförening).",
       },
       {
         t: "note",
@@ -701,8 +701,12 @@ export const accountingLessonsEn: Record<string, LessonText> = {
         text: "An account has four digits. 1930: the class is 1, the group is 19. If the number ends in 00, it is a group account. A company or cooperative chooses how detailed its chart should be, but keeps to the structure so that reports can be compared.",
       },
       {
+        t: "p",
+        text: "The classes are the same for a limited company (aktiebolag), a sole trader (enskild firma) and an association. Equity looks different. A limited company has share capital on 2081 and retained earnings on 2091. A sole trader has no share capital. The owner's deposits and withdrawals sit in group 2010. The subaccounts are often called 2013 and 2018, but follow the company's chart and BAS for the year, because the names can differ. A housing cooperative (bostadsrättsförening) has member contributions on 2083, not share capital on 2081.",
+      },
+      {
         t: "note",
-        text: "Member contributions (medlemsinsatser) in an economic association (ekonomisk förening) have account 2083 in BAS. A housing cooperative (bostadsrättsförening) has no share capital on 2081. How a maintenance fund is reported depends on the statutes and on K3, especially chapter 38. Do not guess the account. Read the cooperative's chart of accounts.",
+        text: "How a maintenance fund is reported depends on the statutes and on K3, especially chapter 38. It is the cooperative's item, not an ordinary limited company's. 2087 is the restricted share-premium reserve (bunden överkursfond), not the maintenance fund. Do not guess the account. Read the company's or the cooperative's chart of accounts.",
       },
     ],
   },
@@ -756,7 +760,11 @@ export const accountingLessonsEn: Record<string, LessonText> = {
       },
       {
         t: "p",
-        text: "A housing cooperative should usually not charge VAT on the monthly fee for a dwelling, nor deduct VAT that relates to providing the dwellings. Providing a dwelling is exempt. If the cooperative lets commercial premises for permanent taxable business, voluntary taxation may apply, under conditions the Swedish Tax Agency describes. Electricity, gas, water and heating invoiced by actual consumption, individual metering, must however carry VAT.",
+        text: "A retailer books domestic sales of goods on 3001 when the rate is 25 percent, and on 3003 when the goods are food at 6 percent from 1 April 2026. A service company books IT services at 25 percent and a restaurant service at 12 percent. A manufacturer normally books sales of its goods at 25 percent. Insurance is exempt. Input VAT is deductible when the purchase belongs to the taxable business. That judgement is not automatic for every receipt.",
+      },
+      {
+        t: "p",
+        text: "A housing cooperative (bostadsrättsförening) is a special case, not the template for companies. The monthly fee for a dwelling is exempt, and the cooperative normally does not deduct VAT that belongs to that provision. Electricity, gas, water and heating by actual consumption must however carry VAT. If the cooperative lets commercial premises for permanent taxable business, voluntary taxation may apply. The Swedish Tax Agency (Skatteverket) describes the conditions.",
       },
       {
         t: "note",
@@ -770,7 +778,7 @@ export const accountingLessonsEn: Record<string, LessonText> = {
     blocks: [
       {
         t: "p",
-        text: "If you pay an annual premium in January, the cooperative has bought cover that lasts twelve months. The whole amount is not January's cost. And a fee for work in December is December's cost even if the invoice arrives in January.",
+        text: "If a company pays an annual premium in January, it has bought cover that lasts twelve months. The whole amount is not January's cost. Exempelboden AB, the retailer, and a service company make the same accrual. And a fee for work in December is December's cost even if the invoice arrives in January. A housing cooperative (bostadsrättsförening) accrues in the same way.",
       },
       {
         t: "table",
@@ -778,7 +786,7 @@ export const accountingLessonsEn: Record<string, LessonText> = {
         rows: [
           ["Paid, not yet used", "Asset", "1730 Prepaid insurance premiums (Förutbetalda försäkringspremier)"],
           ["Used, invoice missing", "Liability", "2992 Estimated audit fee (Beräknat arvode för revision)"],
-          ["Revenue paid in advance", "Liability", "2972 Prepaid membership fees (Förutbetalda medlemsavgifter)"],
+          ["Revenue paid in advance", "Liability", "2970 Prepaid revenue (Förutbetalda intäkter). 2972 is the subaccount for membership fees."],
           [
             "Revenue earned, not invoiced",
             "Receivable",
@@ -802,7 +810,7 @@ export const accountingLessonsEn: Record<string, LessonText> = {
     blocks: [
       {
         t: "p",
-        text: "The accounts receivable ledger (kundreskontra) lists open customer invoices. Its total must equal 1510 Accounts receivable (Kundfordringar). The accounts payable ledger (leverantörsreskontra) lists what the cooperative has to pay. Its total must equal 2440. If they do not match, an item has been booked wrongly, a payment has been matched to the wrong invoice, or an entry has been made directly on the general ledger account without the subsidiary ledger being updated.",
+        text: "The accounts receivable ledger (kundreskontra) lists open customer invoices. Its total must equal 1510 Accounts receivable (Kundfordringar). A retailer such as Exempelboden AB has many such invoices. A service company has fewer, but the same reconciliation. The accounts payable ledger (leverantörsreskontra) lists what the company has to pay, materials in a manufacturer just as much as rent in a service company. Its total must equal 2440. If they do not match, an item has been booked wrongly, a payment has been matched to the wrong invoice, or an entry has been made directly on the general ledger account without the subsidiary ledger being updated.",
       },
       {
         t: "p",
@@ -812,9 +820,27 @@ export const accountingLessonsEn: Record<string, LessonText> = {
         t: "p",
         text: "A VAT reconciliation compares 2611, 2641 and 2650 with the VAT return. The settlement account 2650 collects what is to be paid or refunded. The payment to the tax account is booked against 1630, not by deleting the VAT liability without a trace.",
       },
+      { t: "h", text: "Payroll and employer contributions" },
+      {
+        t: "p",
+        text: "A service company often books salaries to staff on 7210. A manufacturer books collective employees on 7010. The example is a service company with a gross salary of 30,000 kr. The preliminary tax is set at 9,000 kr only so that the entry balances. The real tax comes from the Swedish Tax Agency's table, or from a decision on an adjustment (jämkning), and it is not 30 percent for everyone. Net pay is then 21,000 kr. The general employer contribution (arbetsgivaravgift) has for several years been 31.42 percent of cash gross salary. 30,000 × 0.3142 = 9,426 kr. There are reductions for young and older employees, and the age limits move. Use the Tax Agency's rate for the person and the year. The example uses the full rate to show the accounts, not to say that every employee has it.",
+      },
+      {
+        t: "table",
+        caption: "Two entries in the example. The account names are the usual ones in BAS. Follow the company's own chart if it has split the accounts.",
+        headers: ["Entry", "Debit", "Credit"],
+        rows: [
+          ["Salary", "7210 with 30,000", "2710 Employee tax (Personalskatt) 9,000 and 1930 with 21,000"],
+          ["Employer contribution", "7510 Statutory social contributions 9,426", "2731 Settlement of statutory social contributions 9,426"],
+        ],
+      },
+      {
+        t: "p",
+        text: "When the tax and the contributions are paid, 2710 and 2731 are reconciled to the employer declaration (arbetsgivardeklaration). The payment often goes via 1630, the same tax account as VAT, and then against 1930 when the money leaves the bank. The declaration is normally filed every month. Accrued holiday pay and the employer contribution on that liability are recorded at the close as a liability, often in groups 2920 and 2940. The amount follows the Annual Leave Act and the agreements, not a percentage in this lesson. A sole trader has no employer contribution on the owner's own surplus. That is self-employment contributions (egenavgifter), and they are not calculated here.",
+      },
       {
         t: "note",
-        text: "Reconciliation is a check that two independent records show the same thing. A green tick without having seen both documents is not a reconciliation.",
+        text: "Reconciliation is a check that two independent records show the same thing. A green tick without having seen both documents is not a reconciliation. That applies to the bank, the subledger, VAT and payroll tax.",
       },
     ],
   },
@@ -824,7 +850,7 @@ export const accountingLessonsEn: Record<string, LessonText> = {
     blocks: [
       {
         t: "p",
-        text: "Exempelboden AB is a fictional company, not a housing cooperative. It buys shelving for 75,000 kr including 25 percent VAT. The net amount of 60,000 kr is the acquisition cost and goes on 1220 Equipment, tools and installations (Inventarier, verktyg och installationer). The VAT of 15,000 kr goes on 2641 if the company has the right to deduct it. The full 75,000 kr is a liability on 2440 until the invoice is paid.",
+        text: "Exempelboden AB is a fictional limited company that sells goods. It buys shelving for 75,000 kr including 25 percent VAT. The net amount of 60,000 kr is the acquisition cost and goes on 1220 Equipment, tools and installations (Inventarier, verktyg och installationer). The VAT of 15,000 kr goes on 2641 if the company has the right to deduct it. The full 75,000 kr is a liability on 2440 until the invoice is paid. A service company depreciates computers and fittings the same way. A manufacturer does it with machines. A housing cooperative is not the template here.",
       },
       { t: "h", text: "Planned depreciation" },
       {
@@ -833,7 +859,7 @@ export const accountingLessonsEn: Record<string, LessonText> = {
       },
       {
         t: "p",
-        text: "The company in the example applies K2. K2 allows the useful life of machinery, equipment and intangible fixed assets to be set at five years. That is a simplification within that framework, not a law of nature. A housing cooperative applies K3 for financial years beginning after 31 December 2025 and does not use that standard rule as its own. The building is divided into components. That comes in the advanced lesson.",
+        text: "The company in the example applies K2. K2 allows the useful life of machinery, equipment and intangible fixed assets to be set at five years. That is a simplification within that framework, not a law of nature. A manufacturer that applies K3 assesses the useful life per asset. A housing cooperative applies K3 for financial years beginning after 31 December 2025 and does not use that standard rule as its own. The building is divided into components. That comes in the advanced lesson.",
       },
       { t: "h", text: "Inventory" },
       {
@@ -852,7 +878,7 @@ export const accountingLessonsEn: Record<string, LessonText> = {
       },
       {
         t: "p",
-        text: "The lower of cost and net realisable value principle (lägsta värdets princip) means inventory is stated at the lower of acquisition cost and net realisable value. The exercise only books that the value of the inventory in kronor has changed. It does not set a selling price. An ordinary housing cooperative rarely has a stock of goods. The example is here because the item appears in many other year-end accounts.",
+        text: "The lower of cost and net realisable value principle (lägsta värdets princip) means inventory is stated at the lower of acquisition cost and net realisable value. The exercise only books that the value of the inventory in kronor has changed. It does not set a selling price. Exempelboden is a retailer and has merchandise on 1460. A manufacturer splits inventory into raw materials, work in progress and finished goods, with change accounts in class 49. A service company often has no inventory at all. An ordinary housing cooperative rarely has a stock of goods. LIFO, which US GAAP allows, is not used in K2 or K3.",
       },
       {
         t: "note",
@@ -903,24 +929,24 @@ export const accountingLessonsEn: Record<string, LessonText> = {
     blocks: [
       {
         t: "p",
-        text: "A housing cooperative is an economic association (ekonomisk förening) and always has to keep books. It closes the year with an annual report (årsredovisning), not with the simplified year-end accounts (förenklat årsbokslut) that a small sole trader can use. The Swedish Accounting Standards Board (Bokföringsnämnden) also explains that the accounting records must be kept for seven years, in good order and in Sweden.",
+        text: "A limited company (aktiebolag) must always keep books and closes the year with an annual report (årsredovisning): administration report, income statement, balance sheet and notes. A larger company must also include a cash flow statement. A small sole trader (enskild firma) may, below a turnover threshold in the Bookkeeping Act, close with simplified annual accounts (förenklat årsbokslut). The threshold has long been net turnover of at most 3 million kronor. Check the section if you are closing a later year, because amounts in the statute have been debated. An economic association, for example a housing cooperative, also prepares an annual report and does not use the simplified accounts. The Swedish Accounting Standards Board (Bokföringsnämnden) explains that the accounting records must be kept for seven years, in good order and in Sweden. That applies to companies and associations.",
       },
       {
         t: "p",
-        text: "For financial years beginning after 31 December 2025, every housing cooperative must apply K3, BFNAR 2012:1. Special rules for cooperatives are in chapter 38 of K3. So K2 is not the framework for such a year. The BAS chart of accounts (BAS-kontoplanen) is still the chart of accounts, not a substitute for K3.",
+        text: "A smaller unlisted limited company may often choose K2, BFNAR 2016:10, or K3, BFNAR 2012:1. A larger company as defined in the Annual Accounts Act must use K3. The thresholds for employees, balance sheet total and net turnover have been raised. Look them up for the year you are closing, instead of memorising a single amount. For financial years beginning after 31 December 2025, every housing cooperative must apply K3. Special rules are in chapter 38. So K2 is not the cooperative's framework for that year. BAS is the chart of accounts, not a substitute for K2 or K3. Listed groups prepare consolidated accounts under IFRS as adopted by the EU. This lesson stays with K2 and K3 for an unlisted company.",
       },
       {
         t: "ul",
         items: [
-          "Reconcile the bank, the subsidiary ledgers and VAT.",
-          "Accrue what belongs to another year.",
-          "Book depreciation (avskrivningar). Under K3 a building is divided into significant components, for example the roof and the pipework (stammar), which are depreciated separately over their own useful lives. The useful life is a judgement, not a figure listed in the law.",
-          "The annual report contains the administration report (förvaltningsberättelse), the income statement (resultaträkning), the balance sheet (balansräkning) and notes. For a housing cooperative it must also include a cash flow statement (kassaflödesanalys), under chapter 2, section 1 of the Annual Accounts Act (2 kap. 1 § årsredovisningslagen). How the lines are set out is governed by K3.",
+          "Reconcile the bank, the customer ledger, the supplier ledger, VAT and the payroll liabilities on 2710 and 2731.",
+          "Accrue what belongs to another year. Count inventory in a retailer or a manufacturer.",
+          "Book depreciation (avskrivningar). In a limited company on K2, equipment follows the plan the company has set. Five years is an allowed simplification, not a requirement for every machine. Under K3 a building is divided into significant components, for example the roof and the pipework (stammar), which are depreciated separately. The useful life is a judgement.",
+          "The annual report contains the administration report (förvaltningsberättelse), the income statement (resultaträkning), the balance sheet (balansräkning) and notes. A larger company and a housing cooperative must also include a cash flow statement (kassaflödesanalys), under chapter 2, section 1 of the Annual Accounts Act (2 kap. 1 § årsredovisningslagen). How the lines are set out is governed by K2 or K3.",
         ],
       },
       {
         t: "note",
-        text: "During the year the profit or loss is often collected on 2099 and, after a decision, transferred within equity (eget kapital), for example to 2091. A housing cooperative also has member contributions (medlemsinsatser), 2083, and the fund for external maintenance (fond för yttre underhåll), 2088. Follow the cooperative's own equity section. Do not copy a limited company's year-end close as it is. The lessons after this one take apart the income statement, the balance sheet, cash flow, key ratios and the cooperative's own items.",
+        text: "During the year the profit or loss is often collected on 2099 and, after a decision, transferred within equity, for example to 2091. A limited company has share capital on 2081. A housing cooperative instead has member contributions, 2083, and the fund for external maintenance, 2088. Do not copy the cooperative's fund entry into the limited company, and do not copy the limited company's corporate tax into a sole trader. The lessons after this one take apart the income statement, the balance sheet and cash flow. The cooperative's own key ratios are a separate section.",
       },
     ],
   },
@@ -1004,12 +1030,12 @@ export const accountingLessonsEn: Record<string, LessonText> = {
     ],
   },
   "red-brf": {
-    title: "The cooperative, K3 and control",
-    lede: "The maintenance fund is equity. Depreciation is the cost. The key ratios have fixed denominators.",
+    title: "Companies, K2/K3 and control",
+    lede: "An unlisted limited company often chooses K2 or K3. The cooperative's fund and key ratios are a special case, not the template.",
     blocks: [
       {
         t: "p",
-        text: "For financial years beginning after 31 December 2025, every housing cooperative prepares its annual report under K3, BFNAR 2012:1. K2 is not an option for that year. Special rules are in chapter 38. In the first year under K3 an opening balance sheet is prepared. The main rule restates the comparative figures, and the transition date is then the start of the previous year. A smaller cooperative may choose not to restate the comparatives. The transition date is then instead the first day of the year in which K3 is first applied. The Swedish Accounting Standards Board (Bokföringsnämnden) describes the choice. Do not memorise a single date without knowing which choice the cooperative has made.",
+        text: "A smaller unlisted limited company may often choose K2, BFNAR 2016:10, or K3, BFNAR 2012:1. A larger company must use K3. The thresholds are in the Annual Accounts Act and have been raised. A sole trader below the threshold for simplified annual accounts uses K1, not K2. For financial years beginning after 31 December 2025, every housing cooperative prepares its annual report under K3. K2 is not an option for that year. Special rules are in chapter 38. In the first year under K3 an opening balance sheet is prepared. The main rule restates the comparative figures, and the transition date is then the start of the previous year. A smaller cooperative may choose not to restate the comparatives. The transition date is then instead the first day of the year in which K3 is first applied. The Swedish Accounting Standards Board (Bokföringsnämnden) describes the choice. Do not memorise a single date without knowing which choice the cooperative has made.",
       },
       { t: "h", text: "Components and the fund" },
       {
@@ -1056,7 +1082,7 @@ export const accountingLessonsEn: Record<string, LessonText> = {
         items: [
           "Reconcile 1930 against the bank statement, 2440 against the accounts payable ledger and 1510 against the accounts receivable ledger.",
           "Reconcile the VAT accounts against the return before they are cleared.",
-          "Approval (attest): the cooperative's instruction says who may approve a payment and at what amount a second person is needed. The Bookkeeping Act (bokföringslagen) does not set that amount. It requires that the transaction can be traced.",
+          "Approval (attest): the company's or the cooperative's instruction says who may approve a payment and at what amount a second person is needed. The Bookkeeping Act (bokföringslagen) does not set that amount. It requires that the transaction can be traced.",
           "Someone who alone both enters invoices and pays them has no counter-check. It is a weak routine even though the law does not use the words two approvals.",
           "3740 Rounding differences (Öres- och kronutjämning) is for small roundings, not for a difference of thousands of kronor.",
         ],

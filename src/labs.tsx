@@ -8,7 +8,7 @@ import { runCode } from "./lib/runCode";
 import { checkSql, runSelect } from "./lib/sqlEngine";
 import type { Table } from "./lib/sqlGrade";
 import { answerQuestion, clearAnswer, getProgress, loadDraft, markPassed, saveDraft, useProgress } from "./progress";
-import { ResultTable, Status, kronor } from "./text";
+import { ResultTable, Status, money } from "./text";
 import { say, ui } from "./ui";
 
 export function SqlExerciseCard({ exercise }: { exercise: SqlExercise }) {
@@ -296,6 +296,8 @@ export function JournalCard({ exercise }: { exercise: JournalExercise }) {
   const [message, setMessage] = useState<string | null>(null);
   const [ok, setOk] = useState<boolean | null>(progress.passed[exercise.id] ? true : null);
   const t = (copy: { sv: string; en: string }) => say(lang, copy);
+  const currency = exercise.currency ?? "kr";
+  const unit = currency === "usd" ? (lang === "en" ? "USD" : "dollar") : "kr";
 
   useEffect(() => {
     setMessage(null);
@@ -311,7 +313,7 @@ export function JournalCard({ exercise }: { exercise: JournalExercise }) {
     const value = Number(amount.replace(/\s/g, "").replace(",", "."));
     if (!Number.isInteger(value) || value <= 0) {
       setOk(false);
-      setMessage(t(ui.wholeKronor));
+      setMessage(t(currency === "usd" ? ui.wholeDollars : ui.wholeKronor));
       return;
     }
     persist([...lines, { side, account, amount: value }]);
@@ -321,7 +323,7 @@ export function JournalCard({ exercise }: { exercise: JournalExercise }) {
   }
 
   function check() {
-    const grade = gradeJournal(lines, exercise.lines, lang);
+    const grade = gradeJournal(lines, exercise.lines, lang, unit);
     setOk(grade.ok);
     setMessage(grade.message);
     if (grade.ok) markPassed(exercise.id);
@@ -340,7 +342,7 @@ export function JournalCard({ exercise }: { exercise: JournalExercise }) {
             <li key={`${line.side}-${line.account}-${index}`}>
               <span className={line.side}>{line.side === "debet" ? t(ui.debit) : t(ui.credit)}</span>
               <span>{labelFor(line.account)}</span>
-              <span className="num">{kronor(line.amount, lang)}</span>
+              <span className="num">{money(line.amount, lang, currency)}</span>
               <button type="button" className="btn ghost" onClick={() => persist(lines.filter((_, lineIndex) => lineIndex !== index))}>
                 {t(ui.remove)}
               </button>
@@ -366,7 +368,7 @@ export function JournalCard({ exercise }: { exercise: JournalExercise }) {
         ))}
       </div>
       <label className="amount">
-        {t(ui.amountLabel)}
+        {t(currency === "usd" ? ui.amountLabelUsd : ui.amountLabel)}
         <input inputMode="numeric" value={amount} onChange={(event) => setAmount(event.target.value)} />
       </label>
       <div className="row">

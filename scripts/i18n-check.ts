@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { SEED_SQL } from "../src/content/database";
 import { accountingLessonsEn, accountingQuestionsEn, journalExercisesEn } from "../src/content/en/accounting";
+import { usJournalExercisesEn, usLessonsEn, usQuestionsEn } from "../src/content/en/accounting-us";
 import { aiLessonsEn, aiQuestionsEn, choiceExercisesEn } from "../src/content/en/ai";
 import { analysisLessonsEn, analysisQuestionsEn } from "../src/content/en/analysis";
 import { levelsEn, sourcesEn, tablesEn, tracksEn } from "../src/content/en/meta";
@@ -26,6 +27,7 @@ const lessonEn: Record<string, LessonText> = {
   ...sqlLessonsEn,
   ...programmingLessonsEn,
   ...accountingLessonsEn,
+  ...usLessonsEn,
   ...analysisLessonsEn,
   ...aiLessonsEn,
 };
@@ -33,6 +35,7 @@ const questionEn: Record<string, QuestionText> = {
   ...sqlQuestionsEn,
   ...programmingQuestionsEn,
   ...accountingQuestionsEn,
+  ...usQuestionsEn,
   ...analysisQuestionsEn,
   ...aiQuestionsEn,
 };
@@ -330,9 +333,10 @@ export function checkTranslations(check: (name: string, ok: boolean, detail?: st
     });
   }
 
-  keysMatch("verifikation", journalExercises.map((exercise) => exercise.id), journalExercisesEn);
+  const journalEn = { ...journalExercisesEn, ...usJournalExercisesEn };
+  keysMatch("verifikation", journalExercises.map((exercise) => exercise.id), journalEn);
   for (const exercise of journalExercises) {
-    const en: JournalText | undefined = journalExercisesEn[exercise.id];
+    const en: JournalText | undefined = journalEn[exercise.id];
     if (!en) continue;
     prose(`verifikation ${exercise.id} titel`, exercise.title, en.title);
     prose(`verifikation ${exercise.id} uppgift`, exercise.prompt, en.prompt);
@@ -386,7 +390,7 @@ export function checkTranslations(check: (name: string, ok: boolean, detail?: st
 
   const vite = readFileSync(new URL("../vite.config.ts", import.meta.url), "utf8");
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  check("service worker-cache är baslinjen-v2", vite.includes('cacheId: "baslinjen-v2"'));
+  check("service worker-cache är baslinjen-v3", vite.includes('cacheId: "baslinjen-v3"'));
   check("videor precachas inte", vite.includes("**/videos/**") && vite.includes("mp4") && vite.includes("navigateFallbackDenylist"));
   check("html lang läser baslinjen-lang", html.includes("baslinjen-lang") && html.includes("document.documentElement.lang"));
 

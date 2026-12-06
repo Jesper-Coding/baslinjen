@@ -26,9 +26,16 @@ export const tracksEn: Record<string, { title: string; kicker: string; blurb: st
     blurb: "Variables, conditions, loops and functions, and how they connect to finance routines.",
   },
   redovisning: {
-    title: "Accounting",
-    kicker: "Book it correctly",
-    blurb: "Debit and credit, the BAS chart of accounts, VAT (moms), accruals, subsidiary ledgers and the year-end close.",
+    title: "Accounting Sweden",
+    kicker: "Swedish rules",
+    blurb:
+      "Limited companies, sole traders and cooperatives: the BAS chart, VAT (moms), payroll, inventory, depreciation, accruals and the close under K2 or K3.",
+  },
+  "redovisning-usa": {
+    title: "Accounting USA (US GAAP)",
+    kicker: "US GAAP",
+    blurb:
+      "Double-entry, the four statements, inventory, leases and ASC 606. An example chart of accounts, not a national standard.",
   },
   analys: {
     title: "Excel and Power BI",
@@ -95,7 +102,22 @@ export const sourcesEn: Record<string, { title: string; detail: string }> = {
   Bolagsskatt: {
     title: "Corporate tax",
     detail:
-      "The Swedish Tax Agency: state income tax for legal entities is 20.6 percent. The exercise records the tax in a fictional limited company (aktiebolag). A housing cooperative that is a private housing company (privatbostadsföretag) has limited tax liability, and the exercise does not make that assessment.",
+      "The Swedish Tax Agency: state income tax for legal entities is 20.6 percent. The exercise records the tax in a fictional limited company (aktiebolag). A housing cooperative that is a private housing company (privatbostadsföretag) has limited tax liability, and the exercise does not make that assessment. A sole trader does not pay corporate tax. The owner is taxed on the surplus, and self-employment contributions (egenavgifter) are added.",
+  },
+  "Löner och arbetsgivaravgifter": {
+    title: "Payroll and employer contributions",
+    detail:
+      "The Swedish Tax Agency (Skatteverket): the employer declaration, preliminary tax (personalskatt) and employer contributions (arbetsgivaravgifter). The general rate of 31.42 percent in the lesson is the full rate that has applied for several years. Reductions for young and older employees, and the age limits, change. The preliminary tax in the example is a round figure, not a tax table. Accounts 2710, 2731, 7210 and 7510 follow common BAS names. Follow the company's chart of accounts.",
+  },
+  "K2 och K3 för bolag": {
+    title: "K2 and K3 for companies",
+    detail:
+      "K2 is BFNAR 2016:10 and K3 is BFNAR 2012:1. A smaller unlisted limited company may often choose. A larger company as defined in the Annual Accounts Act must use K3. The thresholds have been raised and are in the statute. A sole trader may, below a turnover threshold in the Bookkeeping Act, close with simplified annual accounts (förenklat årsbokslut). The threshold has long been 3 million kronor. Check the amount if you are closing a later year.",
+  },
+  "US GAAP": {
+    title: "US GAAP",
+    detail:
+      "The FASB Accounting Standards Codification is the source of nongovernmental US GAAP. The lessons mention, among others, ASC 230, 326, 330, 360, 606, 810 and 842. The example chart of accounts is fictional. There is no national chart the way BAS is one. Amounts are whole dollars. Sales tax, MACRS, bonus depreciation, nexus thresholds and the federal corporate tax rate are tax rules and can change. SOX applies mainly to companies that report to the SEC.",
   },
 };
 

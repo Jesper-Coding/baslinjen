@@ -1,10 +1,11 @@
 # Baslinjen
 
-En svensk övningsbok för den som går från förvaltningsadministration mot systemekonom. Fem spår, från nybörjare till avancerad, och ingen inloggning:
+En övningsbok för den som går från förvaltningsadministration mot systemekonom. Sex spår, från nybörjare till avancerad, och ingen inloggning:
 
 - **SQL** mot en påhittad databas med bostadsrättsföreningar, avgifter, fakturor, lägenheter och medlemmar. Frågorna körs i webbläsaren med SQLite (sql.js) och rättas genom att resultatet jämförs med facit.
 - **Programmering** i JavaScript: variabler, villkor, loopar, listor och funktioner, med koppling till ekonomirutiner.
-- **Redovisning**: debet och kredit, BAS 2026, verifikationer, moms 25/12/6 procent, periodisering, reskontra och bokslut. Kontonamn och regler är hämtade från BAS, Skatteverket, bokföringslagen och Bokföringsnämnden.
+- **Redovisning Sverige**: debet och kredit, BAS 2026, kund- och leverantörsfakturor, moms 25/12/6 procent, löner och arbetsgivaravgifter, lager, avskrivning, periodisering och bokslut för aktiebolag, med enskild firma och bostadsrättsförening som särskilda fall. Kontonamn och regler är hämtade från BAS, Skatteverket, bokföringslagen och Bokföringsnämnden.
+- **Redovisning USA**: US GAAP för handelsföretag, tjänstebolag, tillverkande bolag och SaaS. Exempelkontoplan, inte en nationell standard. De fyra rapporterna, sales tax, lager med LIFO, ASC 606, ASC 842 och en översikt av skillnaderna mot IFRS och K2/K3.
 - **Excel och Power BI**: pivottabell, datamodell och mått.
 - **AI**: språkmodeller, promptar, användning i ekonomiarbetet, ansvar (GDPR och AI-förordningen på översiktlig nivå) och agenter.
 
@@ -29,7 +30,7 @@ npm run build
 npm run preview
 ```
 
-`npm test` kontrollerar att lösningarna ger rätt SQL-resultat, att startkoden inte redan är rätt, att bokföringsövningarna balanserar och att varje spår har minst tio lektioner med quiz på nivåerna nybörjare, mellan och avancerad.
+`npm test` kontrollerar att lösningarna ger rätt SQL-resultat, att startkoden inte redan är rätt, att bokföringsövningarna balanserar, att svensk och engelsk text finns för varje post och att varje spår har minst tio lektioner med quiz på nivåerna nybörjare, mellan och avancerad.
 
 ## Offline och hemskärm
 

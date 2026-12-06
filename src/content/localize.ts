@@ -1,6 +1,7 @@
 import type { Lang } from "../i18n";
 import { TABLES } from "./database";
 import { accountingLessonsEn, accountingQuestionsEn, journalExercisesEn } from "./en/accounting";
+import { usJournalExercisesEn, usLessonsEn, usQuestionsEn } from "./en/accounting-us";
 import { aiLessonsEn, aiQuestionsEn, choiceExercisesEn } from "./en/ai";
 import { analysisLessonsEn, analysisQuestionsEn } from "./en/analysis";
 import { levelsEn, sourcesEn, tablesEn, tracksEn } from "./en/meta";
@@ -34,6 +35,7 @@ const lessonEn: Record<string, LessonText> = {
   ...sqlLessonsEn,
   ...programmingLessonsEn,
   ...accountingLessonsEn,
+  ...usLessonsEn,
   ...analysisLessonsEn,
   ...aiLessonsEn,
 };
@@ -42,6 +44,7 @@ const questionEn: Record<string, QuestionText> = {
   ...sqlQuestionsEn,
   ...programmingQuestionsEn,
   ...accountingQuestionsEn,
+  ...usQuestionsEn,
   ...analysisQuestionsEn,
   ...aiQuestionsEn,
 };
@@ -99,7 +102,7 @@ export function localizeCode(exercise: CodeExercise, lang: Lang): CodeExercise {
 
 export function localizeJournal(exercise: JournalExercise, lang: Lang): JournalExercise {
   if (lang === "sv") return exercise;
-  const text: JournalText | undefined = journalExercisesEn[exercise.id];
+  const text: JournalText | undefined = journalExercisesEn[exercise.id] ?? usJournalExercisesEn[exercise.id];
   if (!text) return exercise;
   const labels = new Map(text.accountLabels.map((account) => [account.id, account.label]));
   return {

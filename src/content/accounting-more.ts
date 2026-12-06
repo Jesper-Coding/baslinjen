@@ -75,14 +75,14 @@ export const moreJournals: JournalExercise[] = [
     id: "j-skatt",
     title: "Beräknad bolagsskatt",
     prompt:
-      "Exempelboden AB har en beskattningsbar inkomst på 100 000 kr. Bolagsskatten är 20,6 procent. Bokför skatten. Det här är ett aktiebolag, inte en bostadsrättsförening.",
+      "Exempelboden AB, ett påhittat handelsföretag, har en beskattningsbar inkomst på 100 000 kr. Bolagsskatten är 20,6 procent. Bokför skatten. Det här är ett aktiebolag. En enskild firma och en bostadsrättsförening som är privatbostadsföretag bokför inte skatten på det här sättet.",
     accounts: [skatt, skuld],
     lines: [
       { side: "debet", account: "8910", amount: 20600 },
       { side: "kredit", account: "2512", amount: 20600 },
     ],
     explanation:
-      "20,6 procent av 100 000 kr är 20 600 kr. Kostnaden är 8910. Skulden är 2512 tills den betalas. En förening som är privatbostadsföretag bokför inte skatt på medlemsavgifterna på det här sättet.",
+      "20,6 procent av 100 000 kr är 20 600 kr. Kostnaden är 8910. Skulden är 2512 tills den betalas. En förening som är privatbostadsföretag bokför inte skatt på medlemsavgifterna på det här sättet. En enskild firma betalar inte bolagsskatt. Ägaren beskattas för överskottet.",
   },
   {
     id: "j-fond",
@@ -101,7 +101,7 @@ export const moreJournals: JournalExercise[] = [
     id: "j-komponent",
     title: "Avskrivning på byggnad",
     prompt:
-      "En påhittad förening skriver av en komponent med 80 000 kr för året. Bokför avskrivningen på byggnaden. Anskaffningsvärdet på 1110 ska stå kvar.",
+      "Ett påhittat fastighetsbolag, ett aktiebolag som tillämpar K3, skriver av en komponent med 80 000 kr för året. Samma verifikation används i en bostadsrättsförening. Bokför avskrivningen på byggnaden. Anskaffningsvärdet på 1110 ska stå kvar.",
     accounts: [byggAv, byggAck],
     lines: [
       { side: "debet", account: "7821", amount: 80000 },
@@ -265,7 +265,7 @@ export const moreAccountingQuestions: Question[] = [
     ],
     correctId: "a",
     explanation:
-      "De tre delarna skiljer drift från köp av tillgångar och från lån och amortering. En bostadsrättsförenings årsredovisning ska innehålla analysen, enligt 2 kap. 1 § årsredovisningslagen.",
+      "De tre delarna skiljer drift från köp av tillgångar och från lån och amortering. Ett större företag och en bostadsrättsförening ska ha analysen i årsredovisningen, enligt 2 kap. 1 § årsredovisningslagen. Ett litet bolag på K2 har inte alltid det kravet.",
   },
   {
     id: "q-kassa-2",
@@ -303,7 +303,7 @@ export const moreAccountingQuestions: Question[] = [
       { id: "d", text: "200 000 kr." },
     ],
     correctId: "a",
-    explanation: "120 000 / 200 000 = 0,60. Det är ett analysmått. Det ersätter inte de nyckeltal årsredovisningslagen räknar upp för en bostadsrättsförening.",
+    explanation: "120 000 / 200 000 = 0,60. Det är ett analysmått för vilket bolag som helst. Det ersätter inte de nyckeltal årsredovisningslagen räknar upp för en bostadsrättsförening.",
   },
   {
     id: "q-brf-1",
@@ -348,14 +348,14 @@ export const moreAccountingQuestions: Question[] = [
     id: "q-brf-4",
     prompt: "Vilken kontroll är en vanlig attest, och vad är den inte?",
     choices: [
-      { id: "a", text: "Att två personer godkänner en betalning enligt föreningens instruktion. Det är inte ett krav med ett visst belopp i bokföringslagen. Lagen kräver att händelsen går att följa och att verifikationen har sina uppgifter." },
+      { id: "a", text: "Att två personer godkänner en betalning enligt bolagets eller föreningens instruktion. Det är inte ett krav med ett visst belopp i bokföringslagen. Lagen kräver att händelsen går att följa och att verifikationen har sina uppgifter." },
       { id: "b", text: "Att revisorn bokför fakturan." },
       { id: "c", text: "Att 3740 öres- och kronutjämning används för en differens på 10 000 kr." },
       { id: "d", text: "Att samma person både lägger in fakturan och betalar den ensam, för att det går fortare." },
     ],
     correctId: "a",
     explanation:
-      "Attestinstruktionen är föreningens egen kontroll. 3740 är till för öresavrundning, inte för att dölja en avstämningsdifferens. Den som kan både registrera och betala utan motkontroll är en svag kedja.",
+      "Attestinstruktionen är bolagets eller föreningens egen kontroll. 3740 är till för öresavrundning, inte för att dölja en avstämningsdifferens. Den som kan både registrera och betala utan motkontroll är en svag kedja.",
   },
 ];
 
@@ -370,7 +370,7 @@ export const accountingMellanLessons: Lesson[] = [
     blocks: [
       {
         t: "p",
-        text: "Exempelboden AB är ett påhittat bolag, inte en bostadsrättsförening. Det köper hyllor för 75 000 kr inklusive 25 procent moms. Netto 60 000 kr är anskaffningsvärdet och hamnar på 1220 Inventarier, verktyg och installationer. Momsen 15 000 kr hamnar på 2641 om bolaget har avdragsrätt. Hela 75 000 kr är en skuld på 2440 tills fakturan betalas.",
+        text: "Exempelboden AB är ett påhittat aktiebolag som säljer varor. Det köper hyllor för 75 000 kr inklusive 25 procent moms. Netto 60 000 kr är anskaffningsvärdet och hamnar på 1220 Inventarier, verktyg och installationer. Momsen 15 000 kr hamnar på 2641 om bolaget har avdragsrätt. Hela 75 000 kr är en skuld på 2440 tills fakturan betalas. Ett tjänstebolag skriver av datorer och inredning på samma sätt. Ett tillverkande bolag gör det med maskiner. En bostadsrättsförening är inte mallen här.",
       },
       { t: "h", text: "Planenlig avskrivning" },
       {
@@ -379,7 +379,7 @@ export const accountingMellanLessons: Lesson[] = [
       },
       {
         t: "p",
-        text: "Bolaget i exemplet tillämpar K2. K2 tillåter att nyttjandeperioden för maskiner, inventarier och immateriella anläggningstillgångar bestäms till fem år. Det är en förenkling i det regelverket, inte en naturlag. En bostadsrättsförening tillämpar K3 för räkenskapsår som börjar efter den 31 december 2025 och använder inte den schablonen som sin regel. Byggnaden delas i komponenter. Det kommer i den avancerade lektionen.",
+        text: "Bolaget i exemplet tillämpar K2. K2 tillåter att nyttjandeperioden för maskiner, inventarier och immateriella anläggningstillgångar bestäms till fem år. Det är en förenkling i det regelverket, inte en naturlag. Ett tillverkande bolag som tillämpar K3 bedömer nyttjandeperioden per tillgång. En bostadsrättsförening tillämpar K3 för räkenskapsår som börjar efter den 31 december 2025 och använder inte den schablonen som sin regel. Byggnaden delas i komponenter. Det kommer i den avancerade lektionen.",
       },
       { t: "h", text: "Lager" },
       {
@@ -398,7 +398,7 @@ export const accountingMellanLessons: Lesson[] = [
       },
       {
         t: "p",
-        text: "Lägsta värdets princip säger att lagret tas upp till det lägsta av anskaffningsvärdet och nettoförsäljningsvärdet. Övningen bokför bara att antalet kronor i lagret har ändrats. Den sätter inget försäljningspris. En vanlig bostadsrättsförening har sällan ett varulager. Exemplet ligger här för att posten finns i många andra bokslut.",
+        text: "Lägsta värdets princip säger att lagret tas upp till det lägsta av anskaffningsvärdet och nettoförsäljningsvärdet. Övningen bokför bara att antalet kronor i lagret har ändrats. Den sätter inget försäljningspris. Exempelboden är ett handelsföretag och har handelsvaror på 1460. Ett tillverkande bolag delar lagret i råvaror, produkter i arbete och färdiga varor, med förändringskonton i klass 49. Ett tjänstebolag har ofta inget lager alls. En vanlig bostadsrättsförening har sällan ett varulager. LIFO, som US GAAP tillåter, används inte i K2 eller K3.",
       },
       {
         t: "note",
@@ -543,13 +543,13 @@ export const accountingAdvancedLessons: Lesson[] = [
     id: "red-brf",
     trackId: "redovisning",
     level: "avancerad",
-    title: "Föreningen, K3 och kontroll",
+    title: "Bolag, K2/K3 och kontroll",
     minutes: 12,
-    lede: "Underhållsfonden är eget kapital. Avskrivningen är kostnaden. Nyckeltalen har bestämda nämnare.",
+    lede: "Ett onoterat aktiebolag väljer ofta K2 eller K3. Föreningens fond och nyckeltal är ett särskilt fall, inte mallen.",
     blocks: [
       {
         t: "p",
-        text: "För räkenskapsår som börjar efter den 31 december 2025 upprättar alla bostadsrättsföreningar årsredovisning enligt K3, BFNAR 2012:1. K2 är inte ett val det året. Särskilda regler finns i kapitel 38. Vid första året enligt K3 upprättas en ingångsbalansräkning. Huvudregeln räknar om jämförelsetalen, och övergången ligger då vid det föregående årets början. En mindre förening kan välja att inte räkna om jämförelsetalen. Då är övergången i stället den första dagen på det år K3 börjar tillämpas. Bokföringsnämnden beskriver valet. Lär dig inte ett enda datum utantill utan att veta vilket val föreningen gjort.",
+        text: "Ett mindre onoterat aktiebolag får ofta välja K2, BFNAR 2016:10, eller K3, BFNAR 2012:1. Ett större företag ska använda K3. Gränserna står i årsredovisningslagen och har höjts. En enskild firma under gränsen för förenklat årsbokslut använder K1, inte K2. För räkenskapsår som börjar efter den 31 december 2025 upprättar alla bostadsrättsföreningar årsredovisning enligt K3. K2 är inte ett val det året. Särskilda regler finns i kapitel 38. Vid första året enligt K3 upprättas en ingångsbalansräkning. Huvudregeln räknar om jämförelsetalen, och övergången ligger då vid det föregående årets början. En mindre förening kan välja att inte räkna om jämförelsetalen. Då är övergången i stället den första dagen på det år K3 börjar tillämpas. Bokföringsnämnden beskriver valet. Lär dig inte ett enda datum utantill utan att veta vilket val föreningen gjort.",
       },
       { t: "h", text: "Komponenter och fond" },
       {
@@ -591,7 +591,7 @@ export const accountingAdvancedLessons: Lesson[] = [
         items: [
           "Stäm 1930 mot kontoutdraget, 2440 mot leverantörsreskontran och 1510 mot kundreskontran.",
           "Stäm momskontona mot deklarationen innan de nollställs.",
-          "Attest: föreningens instruktion säger vem som får godkänna en betalning och vid vilket belopp en andra person krävs. Bokföringslagen sätter inte det beloppet. Den kräver att affärshändelsen går att följa.",
+          "Attest: bolagets eller föreningens instruktion säger vem som får godkänna en betalning och vid vilket belopp en andra person krävs. Bokföringslagen sätter inte det beloppet. Den kräver att affärshändelsen går att följa.",
           "Den som ensam både lägger in fakturor och betalar dem saknar motkontroll. Det är en svag rutin även om lagen inte använder ordet två attester.",
           "3740 Öres- och kronutjämning är till för små avrundningar, inte för en differens på tusentals kronor.",
         ],

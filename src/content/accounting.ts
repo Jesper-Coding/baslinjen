@@ -98,7 +98,7 @@ export const journalExercises: JournalExercise[] = [
       { side: "kredit", account: "3004", amount: 4500 },
     ],
     explanation:
-      "Banken ökar i debet och den momsfria intäkten ökar i kredit på 3004. En bostadsrättsförenings årsavgift är normalt också momsfri, men vilket intäktskonto föreningen använder står i dess egen kontoplan. Det kan vara ett konto i grupp 3910 i stället för 3004.",
+      "Banken ökar i debet och den momsfria intäkten ökar i kredit på 3004. Exemplet kan vara en undantagen tjänst, till exempel försäkring, i ett tjänstebolag. En bostadsrättsförenings årsavgift är normalt också momsfri, men vilket intäktskonto föreningen använder står i dess egen kontoplan. Det kan vara ett konto i grupp 3910 i stället för 3004.",
   },
   {
     id: "j-forut",
@@ -111,7 +111,7 @@ export const journalExercises: JournalExercise[] = [
       { side: "kredit", account: "1930", amount: 12000 },
     ],
     explanation:
-      "1730 är en tillgång: föreningen har betalat för skydd som ännu inte förbrukats. Kostnaden fördelas över året i nästa steg. Premien i exemplet är momsfri, vilket stämmer med att försäkringstjänster normalt är undantagna från moms.",
+      "1730 är en tillgång: bolaget har betalat för skydd som ännu inte förbrukats. Kostnaden fördelas över året i nästa steg. Premien i exemplet är momsfri, vilket stämmer med att försäkringstjänster normalt är undantagna från moms. Samma konto används i ett handelsföretag, ett tjänstebolag och en förening.",
   },
   {
     id: "j-manad",
@@ -311,7 +311,7 @@ export const accountingQuestions: Question[] = [
   },
   {
     id: "q-per-3",
-    prompt: "Medlemmar har betalat januaris avgift redan i december. Var hör beloppet hemma i december?",
+    prompt: "En kund har betalat januaris serviceavgift redan i december. Var hör beloppet hemma i december?",
     choices: [
       { id: "a", text: "Som förutbetald intäkt, en skuld, tills januari kommer." },
       { id: "b", text: "Som årets hela intäkt i december." },
@@ -319,7 +319,7 @@ export const accountingQuestions: Question[] = [
       { id: "d", text: "Det ska inte bokföras förrän styrelsen säger till i mars." },
     ],
     correctId: "a",
-    explanation: "Pengarna har kommit, men intäkten avser januari. BAS har 2970 Förutbetalda intäkter, med underkontot 2972 Förutbetalda medlemsavgifter. Den minskas när perioden kommer.",
+    explanation: "Pengarna har kommit, men intäkten avser januari. BAS-gruppen är 2970 Förutbetalda intäkter. Ett tjänstebolag kan ligga på gruppkontot. 2972 Förutbetalda medlemsavgifter är underkontot när det är en bostadsrättsförenings avgift. Skulden minskas när perioden kommer.",
   },
   {
     id: "q-res-1",
@@ -359,27 +359,27 @@ export const accountingQuestions: Question[] = [
   },
   {
     id: "q-bok-1",
-    prompt: "Hur avslutar en bostadsrättsförening räkenskapsåret?",
+    prompt: "Hur avslutar ett aktiebolag räkenskapsåret, jämfört med en liten enskild firma?",
     choices: [
-      { id: "a", text: "Med en årsredovisning. En ekonomisk förening ska alltid göra det." },
-      { id: "b", text: "Med ett förenklat årsbokslut, samma som en liten enskild firma." },
-      { id: "c", text: "Den behöver inte avsluta böckerna om avgifterna är oförändrade." },
+      { id: "a", text: "Aktiebolaget upprättar en årsredovisning. En liten enskild firma under bokföringslagens omsättningsgräns kan använda förenklat årsbokslut. En ekonomisk förening, till exempel en bostadsrättsförening, upprättar också årsredovisning." },
+      { id: "b", text: "Alla, även det stora aktiebolaget, använder förenklat årsbokslut." },
+      { id: "c", text: "Aktiebolaget behöver inte avsluta böckerna om omsättningen är oförändrad." },
       { id: "d", text: "Bara med en momsdeklaration." },
     ],
     correctId: "a",
-    explanation: "Bokföringsnämnden beskriver att en bostadsrättsförening är bokföringsskyldig och ska upprätta årsredovisning för varje räkenskapsår. Det följer av att den är en ekonomisk förening.",
+    explanation: "Aktiebolag och ekonomiska föreningar avslutar med årsredovisning. Förenklat årsbokslut är ett undantag för en liten enskild näringsidkare under gränsen i bokföringslagen. Gränsen har länge varit 3 miljoner kronor. Kontrollera beloppet för året du stänger.",
   },
   {
     id: "q-bok-2",
-    prompt: "Vilket regelverk ska en bostadsrättsförening använda för räkenskapsår som börjar efter den 31 december 2025?",
+    prompt: "Vilket regelverk ska en bostadsrättsförening använda för räkenskapsår som börjar efter den 31 december 2025, och vad kan ett mindre aktiebolag välja?",
     choices: [
-      { id: "a", text: "K3, BFNAR 2012:1." },
-      { id: "b", text: "K2, även om året börjar 2026." },
+      { id: "a", text: "Föreningen ska använda K3, BFNAR 2012:1. Ett mindre onoterat aktiebolag får ofta välja K2 eller K3. BAS är kontoplanen, inte regelverket." },
+      { id: "b", text: "K2 för föreningen, även om året börjar 2026." },
       { id: "c", text: "Inget K-regelverk. BAS räcker som regelverk." },
       { id: "d", text: "Bara stadgarna, inte årsredovisningslagen." },
     ],
     correctId: "a",
-    explanation: "Bokföringsnämnden anger att alla bostadsrättsföreningar ska upprätta årsredovisning enligt K3 för räkenskapsår som inleds efter den 31 december 2025. BAS är kontoplanen, inte regelverket för årsredovisningen.",
+    explanation: "Bokföringsnämnden anger att alla bostadsrättsföreningar ska upprätta årsredovisning enligt K3 för räkenskapsår som inleds efter den 31 december 2025. Ett mindre onoterat aktiebolag får ofta välja K2, BFNAR 2016:10, eller K3. BAS är kontoplanen, inte regelverket.",
   },
   {
     id: "q-bok-3",
@@ -419,7 +419,7 @@ export const accountingLessons: Lesson[] = [
       },
       {
         t: "p",
-        text: "Betalar föreningen en skuld från banken minskar två saker: skulden och pengarna. Skulden minskar i debet. Bankkontot minskar i kredit. Summan på båda sidor är densamma, till exempel 8 000 kr.",
+        text: "Betalar Exempelboden AB, ett påhittat handelsföretag, en leverantörsskuld från banken minskar två saker: skulden och pengarna. Skulden minskar i debet. Bankkontot minskar i kredit. Summan på båda sidor är densamma, till exempel 8 000 kr. Samma sidor gäller i ett tjänstebolag, ett tillverkande bolag och en enskild firma, och också i en bostadsrättsförening.",
       },
       {
         t: "note",
@@ -462,8 +462,12 @@ export const accountingLessons: Lesson[] = [
         text: "Ett konto har fyra siffror. 1930: klassen är 1, gruppen är 19. Slutar numret med 00 är det ett gruppkonto. Ett företag eller en förening väljer hur finfördelad planen ska vara, men håller sig till strukturen så att rapporter går att jämföra.",
       },
       {
+        t: "p",
+        text: "Klasserna är desamma för ett aktiebolag, en enskild firma och en förening. Eget kapital ser olika ut. Ett aktiebolag har aktiekapital på 2081 och balanserad vinst på 2091. En enskild firma har inget aktiekapital. Egna insättningar och egna uttag ligger i grupp 2010. Underkontona heter ofta 2013 och 2018, men följ bolagets kontoplan och BAS för året, eftersom namnen kan skilja. En bostadsrättsförening har medlemsinsatser på 2083, inte aktiekapital på 2081.",
+      },
+      {
         t: "note",
-        text: "Medlemsinsatser i en ekonomisk förening har kontot 2083 i BAS. En bostadsrättsförening har inte aktiekapital på 2081. Hur en underhållsfond redovisas beror på stadgarna och på K3, särskilt kapitel 38. Gissa inte kontot. Läs föreningens kontoplan.",
+        text: "Hur en underhållsfond redovisas beror på stadgarna och på K3, särskilt kapitel 38. Det är föreningens post, inte ett vanligt aktiebolags. 2087 är bunden överkursfond, inte underhållsfonden. Gissa inte kontot. Läs bolagets eller föreningens kontoplan.",
       },
     ],
     journalIds: ["j-kontor"],
@@ -528,7 +532,11 @@ export const accountingLessons: Lesson[] = [
       },
       {
         t: "p",
-        text: "En bostadsrättsförening ska vanligtvis inte ta ut moms på månadsavgiften för bostaden och inte heller göra avdrag för moms som hör till den upplåtelsen. Upplåtelse av bostad är undantagen. Hyr föreningen ut en lokal för stadigvarande momspliktig verksamhet kan frivillig beskattning bli aktuell, under villkor som Skatteverket beskriver. El, gas, vatten och värme som faktureras efter faktisk förbrukning, individuell mätning, ska däremot ha moms.",
+        text: "Ett handelsföretag bokför varuförsäljning inom Sverige på 3001 när satsen är 25 procent, och på 3003 när det är livsmedel med 6 procent från den 1 april 2026. Ett tjänstebolag bokför IT-tjänster med 25 procent och en restaurangtjänst med 12 procent. Ett tillverkande bolag bokför normalt försäljning av sina varor med 25 procent. Försäkring är undantagen. Ingående moms är avdragsgill när köpet hör till den momspliktiga verksamheten. Den bedömningen är inte automatisk för varje kvitto.",
+      },
+      {
+        t: "p",
+        text: "En bostadsrättsförening är ett särskilt fall, inte mallen för bolagen. Månadsavgiften för bostaden är undantagen, och föreningen gör normalt inte avdrag för moms som hör till den upplåtelsen. El, gas, vatten och värme efter faktisk förbrukning ska däremot ha moms. Hyr föreningen ut en lokal för stadigvarande momspliktig verksamhet kan frivillig beskattning bli aktuell. Skatteverket beskriver villkoren.",
       },
       {
         t: "note",
@@ -548,7 +556,7 @@ export const accountingLessons: Lesson[] = [
     blocks: [
       {
         t: "p",
-        text: "Betalar ni en årspremie i januari har föreningen fått ett skydd som räcker tolv månader. Hela beloppet är inte januaris kostnad. Och ett arvode som avser december är decembers kostnad även om fakturan kommer i januari.",
+        text: "Betalar ett bolag en årspremie i januari har det fått ett skydd som räcker tolv månader. Hela beloppet är inte januaris kostnad. Exempelboden AB, handelsföretaget, och ett tjänstebolag gör samma periodisering. Och ett arvode som avser december är decembers kostnad även om fakturan kommer i januari. En bostadsrättsförening periodiserar på samma sätt.",
       },
       {
         t: "table",
@@ -556,7 +564,7 @@ export const accountingLessons: Lesson[] = [
         rows: [
           ["Betald, ännu inte förbrukad", "Tillgång", "1730 Förutbetalda försäkringspremier"],
           ["Förbrukad, faktura saknas", "Skuld", "2992 Beräknat arvode för revision"],
-          ["Intäkt betald i förväg", "Skuld", "2972 Förutbetalda medlemsavgifter"],
+          ["Intäkt betald i förväg", "Skuld", "2970 Förutbetalda intäkter. 2972 är underkonto för medlemsavgifter."],
           ["Intäkt utförd, inte fakturerad", "Fordran", "1790 Övriga förutbetalda kostnader och upplupna intäkter"],
         ],
       },
@@ -582,7 +590,7 @@ export const accountingLessons: Lesson[] = [
     blocks: [
       {
         t: "p",
-        text: "Kundreskontran listar öppna kundfakturor. Summan ska vara lika med 1510 Kundfordringar. Leverantörsreskontran listar det föreningen ska betala. Summan ska vara lika med 2440. Stämmer det inte är antingen en post bokförd fel, en betalning hamnad på fel faktura, eller en bokning gjord direkt på huvudkontot utan att reskontran uppdaterades.",
+        text: "Kundreskontran listar öppna kundfakturor. Summan ska vara lika med 1510 Kundfordringar. Ett handelsföretag som Exempelboden AB har många sådana fakturor. Ett tjänstebolag har färre, men samma avstämning. Leverantörsreskontran listar det bolaget ska betala, material i ett tillverkande bolag lika väl som hyra i ett tjänstebolag. Summan ska vara lika med 2440. Stämmer det inte är antingen en post bokförd fel, en betalning hamnad på fel faktura, eller en bokning gjord direkt på huvudkontot utan att reskontran uppdaterades.",
       },
       {
         t: "p",
@@ -592,9 +600,27 @@ export const accountingLessons: Lesson[] = [
         t: "p",
         text: "Momsavstämning jämför 2611, 2641 och 2650 med momsdeklarationen. Redovisningskontot 2650 samlar det som ska betalas eller fås tillbaka. Inbetalningen till skattekontot bokförs mot 1630, inte genom att radera momsskulden utan spår.",
       },
+      { t: "h", text: "Löner och arbetsgivaravgifter" },
+      {
+        t: "p",
+        text: "Ett tjänstebolag bokför ofta löner till tjänstemän på 7210. Ett tillverkande bolag bokför kollektivanställda på 7010. Exemplet är ett tjänstebolag med bruttolön 30 000 kr. Preliminärskatten är satt till 9 000 kr bara för att verifikationen ska gå jämnt ut. Den verkliga skatten kommer från Skatteverkets tabell, eller från ett beslut om jämkning, och är inte 30 procent för alla. Nettolönen blir då 21 000 kr. Den allmänna arbetsgivaravgiften har under flera år varit 31,42 procent av kontant bruttolön. 30 000 × 0,3142 = 9 426 kr. Nedsättning finns för unga och äldre, och åldersgränserna flyttas. Använd Skatteverkets sats för personen och året. Exemplet räknar den fulla satsen för att visa kontona, inte för att säga att varje anställd har den.",
+      },
+      {
+        t: "table",
+        caption: "Två verifikationer i exemplet. Kontonamnen är de vanliga i BAS. Följ bolagets egen plan om den har delat kontona.",
+        headers: ["Verifikation", "Debet", "Kredit"],
+        rows: [
+          ["Lön", "7210 med 30 000", "2710 Personalskatt 9 000 och 1930 med 21 000"],
+          ["Arbetsgivaravgift", "7510 Lagstadgade sociala avgifter 9 426", "2731 Avräkning lagstadgade sociala avgifter 9 426"],
+        ],
+      },
+      {
+        t: "p",
+        text: "När skatten och avgifterna betalas stäms 2710 och 2731 mot arbetsgivardeklarationen. Betalningen går ofta via 1630, samma skattekonto som momsen, och sedan mot 1930 när pengarna lämnar banken. Deklarationen lämnas normalt varje månad. Upplupen semesterlön och arbetsgivaravgift på den skulden bokförs vid bokslutet som skuld, ofta i grupp 2920 och 2940. Beloppet följer semesterlagen och avtalen, inte en procentsats i den här lektionen. En enskild firma har inte arbetsgivaravgift på ägarens eget överskott. Där är det egenavgifter, och de räknas inte här.",
+      },
       {
         t: "note",
-        text: "Avstämning är en kontroll att två oberoende sammanställningar visar samma sak. En grön bock utan att du sett båda underlagen är inte en avstämning.",
+        text: "Avstämning är en kontroll att två oberoende sammanställningar visar samma sak. En grön bock utan att du sett båda underlagen är inte en avstämning. Det gäller banken, reskontran, momsen och löneskatten.",
       },
     ],
     questionIds: ["q-res-1", "q-res-2", "q-res-3"],
@@ -609,24 +635,24 @@ export const accountingLessons: Lesson[] = [
     blocks: [
       {
         t: "p",
-        text: "En bostadsrättsförening är en ekonomisk förening och alltid bokföringsskyldig. Den avslutar året med en årsredovisning, inte med det förenklade årsbokslut som en liten enskild firma kan använda. Bokföringsnämnden beskriver också att räkenskapsinformationen ska sparas i sju år, i ordnat skick och i Sverige.",
+        text: "Ett aktiebolag är alltid bokföringsskyldigt och avslutar året med en årsredovisning: förvaltningsberättelse, resultaträkning, balansräkning och noter. Ett större bolag ska också ha kassaflödesanalys. En liten enskild firma får under en omsättningsgräns i bokföringslagen avsluta med förenklat årsbokslut. Gränsen har länge varit högst 3 miljoner kronor i nettoomsättning. Kontrollera paragrafen om du bokför ett senare år, eftersom belopp i lagen har diskuterats. En ekonomisk förening, till exempel en bostadsrättsförening, upprättar också årsredovisning och använder inte det förenklade årsbokslutet. Bokföringsnämnden beskriver att räkenskapsinformationen ska sparas i sju år, i ordnat skick och i Sverige. Det gäller bolag och föreningar.",
       },
       {
         t: "p",
-        text: "För räkenskapsår som börjar efter den 31 december 2025 ska alla bostadsrättsföreningar tillämpa K3, BFNAR 2012:1. Särskilda regler för föreningarna finns i K3:s kapitel 38. K2 är alltså inte regelverket för ett sådant år. BAS-kontoplanen är fortfarande kontoplanen, inte ett substitut för K3.",
+        text: "Ett mindre onoterat aktiebolag får ofta välja K2, BFNAR 2016:10, eller K3, BFNAR 2012:1. Ett större företag enligt årsredovisningslagen ska använda K3. Gränserna för anställda, balansomslutning och nettoomsättning har höjts. Slå upp dem för det år du stänger, i stället för att lära dig ett enda belopp. För räkenskapsår som börjar efter den 31 december 2025 ska alla bostadsrättsföreningar tillämpa K3. Särskilda regler finns i kapitel 38. K2 är alltså inte föreningens regelverk det året. BAS är kontoplanen, inte ett substitut för K2 eller K3. Noterade koncerner upprättar koncernredovisning enligt IFRS som EU har antagit. Den här lektionen stannar vid K2 och K3 för ett onoterat bolag.",
       },
       {
         t: "ul",
         items: [
-          "Stäm av bank, reskontror och moms.",
-          "Periodisera det som hör till ett annat år.",
-          "Bokför avskrivningar. Under K3 delas en byggnad i betydande komponenter, till exempel tak och stammar, som skrivs av var för sig efter sin nyttjandeperiod. Nyttjandeperioden är en bedömning, inte ett tal som lagen listar.",
-          "Årsredovisningen innehåller förvaltningsberättelse, resultaträkning, balansräkning och noter. För en bostadsrättsförening ska det även ingå en kassaflödesanalys, enligt 2 kap. 1 § årsredovisningslagen. Hur raderna ställs upp styrs av K3.",
+          "Stäm av bank, kundreskontra, leverantörsreskontra, moms och löneskulderna på 2710 och 2731.",
+          "Periodisera det som hör till ett annat år. Räkna lagret i ett handelsföretag eller ett tillverkande bolag.",
+          "Bokför avskrivningar. I ett aktiebolag på K2 följer inventarierna den plan bolaget har satt. Fem år är en tillåten förenkling, inte ett krav för varje maskin. Under K3 delas en byggnad i betydande komponenter, till exempel tak och stammar, som skrivs av var för sig. Nyttjandeperioden är en bedömning.",
+          "Årsredovisningen innehåller förvaltningsberättelse, resultaträkning, balansräkning och noter. Ett större företag och en bostadsrättsförening ska också ha kassaflödesanalys, enligt 2 kap. 1 § årsredovisningslagen. Hur raderna ställs upp styrs av K2 eller K3.",
         ],
       },
       {
         t: "note",
-        text: "Årets resultat samlas under året ofta mot 2099 och förs efter beslut över i eget kapital, till exempel 2091. I en bostadsrättsförening finns dessutom medlemsinsatser, 2083, och fond för yttre underhåll, 2088. Följ föreningens eget kapitalavsnitt. Kopiera inte ett aktiebolags bokslut rakt av. Lektionerna efter den här tar isär resultat, balans, kassaflöde, nyckeltal och föreningens egna poster.",
+        text: "Årets resultat samlas under året ofta mot 2099 och förs efter beslut över i eget kapital, till exempel 2091. I ett aktiebolag finns aktiekapital på 2081. I en bostadsrättsförening finns i stället medlemsinsatser, 2083, och fond för yttre underhåll, 2088. Kopiera inte föreningens fondpost in i aktiebolaget, och kopiera inte aktiebolagets bolagsskatt in i en enskild firma. Lektionerna efter den här tar isär resultat, balans och kassaflöde. Föreningens egna nyckeltal är ett särskilt avsnitt.",
       },
     ],
     questionIds: ["q-bok-1", "q-bok-2", "q-bok-3"],

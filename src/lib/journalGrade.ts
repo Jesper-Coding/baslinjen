@@ -10,7 +10,12 @@ export function sumSide(lines: JournalLine[], side: JournalLine["side"]): number
   return lines.filter((line) => line.side === side).reduce((sum, line) => sum + line.amount, 0);
 }
 
-export function gradeJournal(actual: JournalLine[], expected: JournalLine[], lang: Lang = "sv"): { ok: boolean; message: string } {
+export function gradeJournal(
+  actual: JournalLine[],
+  expected: JournalLine[],
+  lang: Lang = "sv",
+  unit = "kr",
+): { ok: boolean; message: string } {
   if (actual.length === 0) {
     return { ok: false, message: say(lang, ui.journalEmpty) };
   }
@@ -22,7 +27,7 @@ export function gradeJournal(actual: JournalLine[], expected: JournalLine[], lan
   if (debet !== kredit) {
     return {
       ok: false,
-      message: say(lang, ui.journalSides, { debet, kredit }),
+      message: say(lang, ui.journalSides, { debet, kredit, unit }),
     };
   }
   const left = actual.map(lineKey).sort();
