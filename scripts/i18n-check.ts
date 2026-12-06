@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { SEED_SQL } from "../src/content/database";
 import { accountingLessonsEn, accountingQuestionsEn, journalExercisesEn } from "../src/content/en/accounting";
 import { aiLessonsEn, aiQuestionsEn, choiceExercisesEn } from "../src/content/en/ai";
@@ -264,8 +264,24 @@ export function checkTranslations(check: (name: string, ok: boolean, detail?: st
     prose(`lektion ${lesson.id} ingress`, lesson.lede, en.lede);
     check(`lektion ${lesson.id} block`, en.blocks.length === lesson.blocks.length, `${en.blocks.length} mot ${lesson.blocks.length}`);
     lesson.blocks.forEach((block, index) => compareBlock(`lektion ${lesson.id} block ${index}`, block, en.blocks[index], check, prose));
-    if (lesson.video?.sv) check(`video sv ${lesson.id}`, lesson.video.sv.trim().length > 0);
-    if (lesson.video?.en) check(`video en ${lesson.id}`, lesson.video.en.trim().length > 0);
+    const expectedVideo: Record<string, { sv: string; en: string }> = {
+      "sql-select": { sv: "videos/sql-01-select.sv.mp4", en: "videos/sql-01-select.en.mp4" },
+      "sql-where": { sv: "videos/sql-02-where.sv.mp4", en: "videos/sql-02-where.en.mp4" },
+      "sql-order": { sv: "videos/sql-03-order-by.sv.mp4", en: "videos/sql-03-order-by.en.mp4" },
+      "sql-agg": { sv: "videos/sql-04-count-sum-avg.sv.mp4", en: "videos/sql-04-count-sum-avg.en.mp4" },
+    };
+    const video = expectedVideo[lesson.id];
+    if (video) {
+      check(`video ${lesson.id} sv`, lesson.video?.sv === video.sv, lesson.video?.sv);
+      check(`video ${lesson.id} en`, lesson.video?.en === video.en, lesson.video?.en);
+    }
+    for (const lang of ["sv", "en"] as const) {
+      const path = lesson.video?.[lang];
+      if (!path) continue;
+      check(`video ${lesson.id} ${lang} är relativ`, !path.startsWith("/") && !path.startsWith("baslinjen/"), path);
+      const file = new URL(`../public/${path}`, import.meta.url);
+      check(`video fil ${path}`, existsSync(file), file.pathname);
+    }
   }
 
   keysMatch("frågor", questions.map((question) => question.id), questionEn);
