@@ -16,6 +16,7 @@ import { runUserFunction } from "../src/lib/codeGrade";
 import { gradeJournal, sumSide } from "../src/lib/journalGrade";
 import { executeSelect, gradeQuery } from "../src/lib/sqlGrade";
 import { checkTranslations } from "./i18n-check";
+import { checkSim } from "./sim-check";
 
 const SQL = await initSqlJs({
   wasmBinary: readFileSync(new URL("../node_modules/sql.js/dist/sql-wasm.wasm", import.meta.url)),
@@ -36,6 +37,7 @@ function check(name: string, ok: boolean, detail = "") {
 }
 
 checkTranslations(check);
+checkSim(check);
 
 const levelIds = ["nyborjare", "mellan", "avancerad"];
 

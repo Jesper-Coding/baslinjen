@@ -46,7 +46,7 @@ export default defineConfig(({ command }) => {
         ],
       },
       workbox: {
-        cacheId: "baslinjen-v3",
+        cacheId: "baslinjen-v4",
         globPatterns: ["**/*.{js,css,html,svg,png,wasm,woff2,webmanifest,ico}"],
         globIgnores: ["**/node_modules/**/*", "**/videos/**", "**/*.{mp4,webm,mov,m4v}"],
         navigateFallback: "index.html",

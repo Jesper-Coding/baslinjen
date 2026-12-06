@@ -1,0 +1,96 @@
+.sim-cases, .sim-months, .sim-events, .sim-vouchers { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; }
+.sim-months { grid-template-columns: 1fr 1fr; }
+.sim-months a, .sim-events a, .sim-vouchers a, .sim-case {
+  display: grid;
+  gap: 0.2rem;
+  color: inherit;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 0.75rem 0.8rem;
+  min-height: 44px;
+}
+.sim-case { border-top: 4px solid var(--green); }
+.sim-months .bar { margin-top: 0.35rem; }
+.sim-subnav {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding-bottom: 0.15rem;
+}
+.sim-subnav a {
+  flex: 0 0 auto;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  min-height: 40px;
+  display: grid;
+  place-items: center;
+}
+.sim-subnav a.on { background: var(--green-soft); border-color: var(--green); }
+.sim-doc {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--copper);
+  border-radius: 16px;
+  padding: 0.95rem 0.9rem 1rem;
+  box-shadow: var(--shadow);
+}
+.sim-doc h2 { font-size: 1.45rem; }
+.sim-doc-meta, .sim-parties p, .sim-footer { display: grid; gap: 0.1rem; }
+.sim-doc-meta { margin: 0 0 0.7rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sim-parties { display: grid; gap: 0.7rem; margin-bottom: 0.8rem; }
+.sim-parties strong { display: block; }
+.sim-lines { list-style: none; padding: 0; margin: 0 0 0.6rem; }
+.sim-lines li, .sim-facts div, .sim-block li, .sim-subtotal, .sim-total, .sim-block > p {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  align-items: baseline;
+}
+.sim-lines li {
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.sim-lines li > span:first-child, .sim-ledger td:nth-child(2) { display: grid; }
+.sim-lines small, .sim-footer { color: var(--muted); }
+.sim-facts { margin: 0.4rem 0 0.8rem; display: grid; gap: 0.35rem; }
+.sim-facts dt { color: var(--muted); font-size: 0.86rem; }
+.sim-facts dd { margin: 0; text-align: right; }
+.sim-total { margin: 0.35rem 0 0; font-weight: 700; }
+.sim-grand { border-top: 2px solid var(--ink); padding-top: 0.35rem; font-size: 1.05rem; }
+.sim-sums { display: grid; gap: 0.15rem; font-variant-numeric: tabular-nums; margin: 0.4rem 0 0.8rem; }
+.sim-sums.ok { color: var(--green); }
+.sim-select { width: 100%; min-height: 48px; font-size: 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); padding: 0.55rem 0.7rem; }
+.sim-events a, .sim-vouchers a { grid-template-columns: auto 1fr; align-items: center; gap: 0.7rem; }
+.sim-vno {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.sim-status { display: inline-block; margin-top: 0.15rem; font-size: 0.82rem; }
+.sim-status-correct { color: var(--green); }
+.sim-status-revealed { color: var(--copper); }
+.sim-notes summary { cursor: pointer; font-weight: 700; min-height: 44px; display: grid; align-items: center; }
+.sim-notes ul { padding-left: 1.1rem; }
+.sim-notes li { margin: 0.55rem 0; }
+.sim-block { margin: 0.8rem 0; }
+.sim-block ul { list-style: none; padding: 0; margin: 0; }
+.sim-block li, .sim-block > p { padding: 0.28rem 0; border-bottom: 1px solid var(--line); }
+.sim-block > p, .sim-subtotal { font-weight: 700; }
+.sim-subtotal { margin: 0.35rem 0 0.8rem; }
+.sim-ledger h2 { font-size: 1.15rem; }
+.sim-screen .num, .sim-doc .num, .sim-book .num, .sim-block .num, .sim-ledger .num, .sim-lines .num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (min-width: 700px) {
+  .sim-parties, .sim-cases { grid-template-columns: 1fr 1fr; }
+  .sim-months { grid-template-columns: repeat(3, 1fr); }
+}

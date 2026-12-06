@@ -399,7 +399,7 @@ export function checkTranslations(check: (name: string, ok: boolean, detail?: st
 
   const vite = readFileSync(new URL("../vite.config.ts", import.meta.url), "utf8");
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  check("service worker-cache är baslinjen-v3", vite.includes('cacheId: "baslinjen-v3"'));
+  check("service worker-cache är baslinjen-v4", vite.includes('cacheId: "baslinjen-v4"'));
   check("videor precachas inte", vite.includes("**/videos/**") && vite.includes("mp4") && vite.includes("navigateFallbackDenylist"));
   check("html lang läser baslinjen-lang", html.includes("baslinjen-lang") && html.includes("document.documentElement.lang"));
 

@@ -3,6 +3,7 @@ import { useCatalog } from "./catalog";
 import { setLang, useLang } from "./i18n";
 import { setTheme, useProgress, visibleStreak } from "./progress";
 import { Dashboard, LessonScreen, MoreScreen, ReviewScreen, TrackScreen, useMissedCount } from "./screens";
+import { SimScreen } from "./sim/SimScreen";
 import { say, ui } from "./ui";
 
 type Route =
@@ -10,7 +11,8 @@ type Route =
   | { name: "track"; trackId: string }
   | { name: "lesson"; lessonId: string }
   | { name: "review" }
-  | { name: "more" };
+  | { name: "more" }
+  | { name: "sim"; caseId?: string; view?: string; arg?: string };
 
 function parseHash(hash: string): Route {
   const parts = (hash.replace(/^#/, "") || "/").split("/").filter(Boolean);
@@ -18,6 +20,7 @@ function parseHash(hash: string): Route {
   if (parts[0] === "lektion" && parts[1]) return { name: "lesson", lessonId: parts[1] };
   if (parts[0] === "repetera") return { name: "review" };
   if (parts[0] === "mer") return { name: "more" };
+  if (parts[0] === "simulering") return { name: "sim", caseId: parts[1], view: parts[2], arg: parts[3] };
   return { name: "home" };
 }
 
@@ -51,7 +54,9 @@ export function App() {
             ? t(ui.titleTrack)
             : route.name === "lesson"
               ? t(ui.titleLesson)
-              : t(ui.titleHome);
+              : route.name === "sim"
+                ? t(ui.titleSim)
+                : t(ui.titleHome);
     document.title = title;
     document.documentElement.lang = lang;
     document.querySelector('meta[name="description"]')?.setAttribute("content", t(ui.metaDescription));
@@ -109,6 +114,9 @@ export function App() {
               {track.title}
             </a>
           ))}
+          <a href="#/simulering" className={route.name === "sim" ? "on" : ""}>
+            {t(ui.sim)}
+          </a>
           <a href="#/repetera" className={route.name === "review" ? "on" : ""}>
             {t(ui.review)}
             {missed > 0 ? ` (${missed})` : ""}
@@ -123,11 +131,15 @@ export function App() {
           {route.name === "lesson" ? <LessonScreen lessonId={route.lessonId} /> : null}
           {route.name === "review" ? <ReviewScreen /> : null}
           {route.name === "more" ? <MoreScreen /> : null}
+          {route.name === "sim" ? <SimScreen caseId={route.caseId} view={route.view} arg={route.arg} /> : null}
         </main>
       </div>
       <nav className="tabbar" aria-label={t(ui.menu)}>
         <a href="#/" className={route.name === "home" ? "on" : ""}>
           {t(ui.home)}
+        </a>
+        <a href="#/simulering" className={route.name === "sim" ? "on" : ""}>
+          {t(ui.sim)}
         </a>
         <a href="#/repetera" className={route.name === "review" ? "on" : ""}>
           {t(ui.review)}
