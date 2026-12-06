@@ -402,7 +402,7 @@ export const sqlLessons: Lesson[] = [
     trackId: "sql",
     level: "nyborjare",
     title: "Hämta rader med SELECT",
-    video: { sv: "videos/sql-01-select.sv.mp4", en: "videos/sql-01-select.en.mp4" },
+    video: { sv: "videos/sql-01-select.sv.mp4", en: "videos/sql-01-select.en.mp4?v=2" },
     minutes: 5,
     lede: "SELECT läser data. Den ändrar ingenting.",
     blocks: [
@@ -445,7 +445,7 @@ export const sqlLessons: Lesson[] = [
     trackId: "sql",
     level: "nyborjare",
     title: "Filtrera med WHERE",
-    video: { sv: "videos/sql-02-where.sv.mp4", en: "videos/sql-02-where.en.mp4" },
+    video: { sv: "videos/sql-02-where.sv.mp4", en: "videos/sql-02-where.en.mp4?v=2" },
     minutes: 5,
     lede: "WHERE behåller bara raderna som uppfyller villkoret.",
     blocks: [
@@ -480,7 +480,7 @@ export const sqlLessons: Lesson[] = [
     trackId: "sql",
     level: "nyborjare",
     title: "Sortera med ORDER BY",
-    video: { sv: "videos/sql-03-order-by.sv.mp4", en: "videos/sql-03-order-by.en.mp4" },
+    video: { sv: "videos/sql-03-order-by.sv.mp4", en: "videos/sql-03-order-by.en.mp4?v=2" },
     minutes: 4,
     lede: "ORDER BY ändrar ordningen, inte vilka rader som finns med.",
     blocks: [
@@ -513,7 +513,7 @@ export const sqlLessons: Lesson[] = [
     trackId: "sql",
     level: "nyborjare",
     title: "Räkna med COUNT, SUM och AVG",
-    video: { sv: "videos/sql-04-count-sum-avg.sv.mp4", en: "videos/sql-04-count-sum-avg.en.mp4" },
+    video: { sv: "videos/sql-04-count-sum-avg.sv.mp4", en: "videos/sql-04-count-sum-avg.en.mp4?v=2" },
     minutes: 6,
     lede: "Tre funktioner räcker långt: antal, summa och snitt.",
     blocks: [
@@ -551,6 +551,7 @@ export const sqlLessons: Lesson[] = [
     trackId: "sql",
     level: "mellan",
     title: "En rad per grupp med GROUP BY",
+    video: { sv: "videos/sql-05-group-by.sv.mp4", en: "videos/sql-05-group-by.en.mp4" },
     minutes: 6,
     lede: "GROUP BY delar upp summan: en rad per förening, status eller månad.",
     blocks: [
@@ -585,6 +586,7 @@ export const sqlLessons: Lesson[] = [
     trackId: "sql",
     level: "mellan",
     title: "Filtrera grupper med HAVING",
+    video: { sv: "videos/sql-06-having.sv.mp4", en: "videos/sql-06-having.en.mp4" },
     minutes: 5,
     lede: "WHERE filtrerar rader. HAVING filtrerar färdiga grupper.",
     blocks: [
@@ -614,6 +616,7 @@ export const sqlLessons: Lesson[] = [
     trackId: "sql",
     level: "mellan",
     title: "Koppla tabeller med JOIN",
+    video: { sv: "videos/sql-07-join.sv.mp4", en: "videos/sql-07-join.en.mp4" },
     minutes: 7,
     lede: "Namnet ligger i en tabell och beloppet i en annan. JOIN för ihop dem.",
     blocks: [

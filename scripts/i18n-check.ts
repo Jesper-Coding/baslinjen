@@ -265,12 +265,21 @@ export function checkTranslations(check: (name: string, ok: boolean, detail?: st
     check(`lektion ${lesson.id} block`, en.blocks.length === lesson.blocks.length, `${en.blocks.length} mot ${lesson.blocks.length}`);
     lesson.blocks.forEach((block, index) => compareBlock(`lektion ${lesson.id} block ${index}`, block, en.blocks[index], check, prose));
     const expectedVideo: Record<string, { sv: string; en: string }> = {
-      "sql-select": { sv: "videos/sql-01-select.sv.mp4", en: "videos/sql-01-select.en.mp4" },
-      "sql-where": { sv: "videos/sql-02-where.sv.mp4", en: "videos/sql-02-where.en.mp4" },
-      "sql-order": { sv: "videos/sql-03-order-by.sv.mp4", en: "videos/sql-03-order-by.en.mp4" },
-      "sql-agg": { sv: "videos/sql-04-count-sum-avg.sv.mp4", en: "videos/sql-04-count-sum-avg.en.mp4" },
+      "sql-select": { sv: "videos/sql-01-select.sv.mp4", en: "videos/sql-01-select.en.mp4?v=2" },
+      "sql-where": { sv: "videos/sql-02-where.sv.mp4", en: "videos/sql-02-where.en.mp4?v=2" },
+      "sql-order": { sv: "videos/sql-03-order-by.sv.mp4", en: "videos/sql-03-order-by.en.mp4?v=2" },
+      "sql-agg": { sv: "videos/sql-04-count-sum-avg.sv.mp4", en: "videos/sql-04-count-sum-avg.en.mp4?v=2" },
+      "sql-group": { sv: "videos/sql-05-group-by.sv.mp4", en: "videos/sql-05-group-by.en.mp4" },
+      "sql-having": { sv: "videos/sql-06-having.sv.mp4", en: "videos/sql-06-having.en.mp4" },
+      "sql-join": { sv: "videos/sql-07-join.sv.mp4", en: "videos/sql-07-join.en.mp4" },
+      "sql-case": { sv: "videos/sql-08-case-null.sv.mp4", en: "videos/sql-08-case-null.en.mp4" },
+      "sql-sub": { sv: "videos/sql-09-subqueries.sv.mp4", en: "videos/sql-09-subqueries.en.mp4" },
+      "sql-cte": { sv: "videos/sql-10-cte.sv.mp4", en: "videos/sql-10-cte.en.mp4" },
+      "sql-fonster": { sv: "videos/sql-11-window.sv.mp4", en: "videos/sql-11-window.en.mp4" },
+      "sql-kvalitet": { sv: "videos/sql-12-data-quality.sv.mp4", en: "videos/sql-12-data-quality.en.mp4" },
     };
     const video = expectedVideo[lesson.id];
+    if (lesson.trackId === "sql") check(`sql-lektion ${lesson.id} har video`, Boolean(video));
     if (video) {
       check(`video ${lesson.id} sv`, lesson.video?.sv === video.sv, lesson.video?.sv);
       check(`video ${lesson.id} en`, lesson.video?.en === video.en, lesson.video?.en);
@@ -279,7 +288,7 @@ export function checkTranslations(check: (name: string, ok: boolean, detail?: st
       const path = lesson.video?.[lang];
       if (!path) continue;
       check(`video ${lesson.id} ${lang} är relativ`, !path.startsWith("/") && !path.startsWith("baslinjen/"), path);
-      const file = new URL(`../public/${path}`, import.meta.url);
+      const file = new URL(`../public/${path.split("?")[0]}`, import.meta.url);
       check(`video fil ${path}`, existsSync(file), file.pathname);
     }
   }
@@ -386,7 +395,7 @@ export function checkTranslations(check: (name: string, ok: boolean, detail?: st
 
   const vite = readFileSync(new URL("../vite.config.ts", import.meta.url), "utf8");
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  check("service worker-cache är baslinjen-v2", vite.includes('cacheId: "baslinjen-v2"'));
+  check("service worker-cache är baslinjen-v3", vite.includes('cacheId: "baslinjen-v3"'));
   check("videor precachas inte", vite.includes("**/videos/**") && vite.includes("mp4") && vite.includes("navigateFallbackDenylist"));
   check("html lang läser baslinjen-lang", html.includes("baslinjen-lang") && html.includes("document.documentElement.lang"));
 
