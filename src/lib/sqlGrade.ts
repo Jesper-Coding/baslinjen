@@ -1,3 +1,6 @@
+import type { Lang } from "../i18n";
+import { say, ui } from "../ui";
+
 export type Cell = number | string | null;
 
 export type Table = {
@@ -75,14 +78,14 @@ function rowSortKey(row: Cell[]): string {
   return JSON.stringify(row);
 }
 
-export function compareTables(actual: Table, expected: Table, orderMatters: boolean): SqlGrade {
+export function compareTables(actual: Table, expected: Table, orderMatters: boolean, lang: Lang = "sv"): SqlGrade {
   const actualKeys = actual.columns.map(columnKey);
   const expectedKeys = expected.columns.map(columnKey);
 
   if (new Set(actualKeys).size !== actualKeys.length) {
     return {
       ok: false,
-      message: "Två kolumner fick samma namn. Ge dem olika alias, till exempel antal och summa.",
+      message: say(lang, ui.sqlDupColumns),
       actual,
       expected,
     };
@@ -91,7 +94,10 @@ export function compareTables(actual: Table, expected: Table, orderMatters: bool
   if (actualKeys.length !== expectedKeys.length || actualKeys.some((key) => !expectedKeys.includes(key))) {
     return {
       ok: false,
-      message: `Kolumnerna ska vara ${expected.columns.join(", ")}. Din fråga gav ${actual.columns.join(", ") || "inga kolumner"}.`,
+      message: say(lang, ui.sqlColumns, {
+        expected: expected.columns.join(", "),
+        actual: actual.columns.join(", ") || say(lang, ui.sqlNoColumns),
+      }),
       actual,
       expected,
     };
@@ -103,7 +109,7 @@ export function compareTables(actual: Table, expected: Table, orderMatters: bool
   if (aligned.length !== expected.rows.length) {
     return {
       ok: false,
-      message: `Du fick ${aligned.length} rader. Rätt resultat har ${expected.rows.length} rader.`,
+      message: say(lang, ui.sqlRowCount, { actual: aligned.length, expected: expected.rows.length }),
       actual,
       expected,
     };
@@ -119,9 +125,7 @@ export function compareTables(actual: Table, expected: Table, orderMatters: bool
       if (!valuesEqual(left[r][c], right[r][c])) {
         return {
           ok: false,
-          message: orderMatters
-            ? "Rätt antal rader, men ordningen eller värdena stämmer inte."
-            : "Rätt antal rader, men värdena stämmer inte.",
+          message: say(lang, orderMatters ? ui.sqlOrder : ui.sqlValues),
           actual,
           expected,
         };
@@ -129,17 +133,17 @@ export function compareTables(actual: Table, expected: Table, orderMatters: bool
     }
   }
 
-  return { ok: true, message: "Rätt. Resultatet matchar.", actual, expected };
+  return { ok: true, message: say(lang, ui.sqlMatch), actual, expected };
 }
 
-export function gradeQuery(db: SqlDb, userSql: string, solutionSql: string, orderMatters: boolean): SqlGrade {
+export function gradeQuery(db: SqlDb, userSql: string, solutionSql: string, orderMatters: boolean, lang: Lang = "sv"): SqlGrade {
   if (!userSql.trim()) {
-    return { ok: false, message: "Skriv en fråga först.", actual: null, expected: null };
+    return { ok: false, message: say(lang, ui.sqlEmpty), actual: null, expected: null };
   }
   if (!isReadOnlySelect(userSql)) {
     return {
       ok: false,
-      message: "Övningen tar bara en enda SELECT-fråga. Databasen går inte att ändra.",
+      message: say(lang, ui.sqlSelectOnly),
       actual: null,
       expected: null,
     };
@@ -147,12 +151,12 @@ export function gradeQuery(db: SqlDb, userSql: string, solutionSql: string, orde
   try {
     const actual = executeSelect(db, userSql);
     const expected = executeSelect(db, solutionSql);
-    return compareTables(actual, expected, orderMatters);
+    return compareTables(actual, expected, orderMatters, lang);
   } catch (error) {
-    const detail = error instanceof Error ? error.message : "Okänt fel";
+    const detail = error instanceof Error ? error.message : say(lang, ui.unknownError);
     return {
       ok: false,
-      message: `SQLite förstod inte frågan: ${detail}`,
+      message: say(lang, ui.sqlSyntax, { detail }),
       actual: null,
       expected: null,
     };

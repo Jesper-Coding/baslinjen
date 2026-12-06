@@ -81,8 +81,9 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: calc(0.45rem + env(safe-area-inset-top)) 1rem 0.45rem;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
+  padding: calc(0.45rem + env(safe-area-inset-top)) 0.7rem 0.45rem;
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
@@ -116,7 +117,36 @@ code {
   border-radius: 2px;
   background: #c46a38;
 }
-.header-actions { display: flex; align-items: center; gap: 0.4rem; }
+.header-actions { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 0.35rem; }
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.lang-switch button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  min-width: 44px;
+  min-height: 40px;
+  padding: 0 0.5rem;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+.lang-switch button.on { background: var(--green); color: var(--green-ink); }
+.lesson-video { margin: 0; }
+.lesson-video video {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  border-radius: 16px;
+  background: #111;
+}
 .streak, .streak-large { font-variant-numeric: tabular-nums; }
 .streak {
   margin: 0;

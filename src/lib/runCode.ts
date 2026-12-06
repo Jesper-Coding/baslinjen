@@ -1,23 +1,25 @@
 import type { CodeCase } from "../content/types";
+import type { Lang } from "../i18n";
+import { say, ui } from "../ui";
 import { runUserFunction, type CodeGrade } from "./codeGrade";
 
-export function runCode(code: string, fnName: string, cases: CodeCase[]): Promise<CodeGrade> {
+export function runCode(code: string, fnName: string, cases: CodeCase[], lang: Lang = "sv"): Promise<CodeGrade> {
   if (typeof Worker === "undefined") {
-    return Promise.resolve(runUserFunction(code, fnName, cases));
+    return Promise.resolve(runUserFunction(code, fnName, cases, lang));
   }
   return new Promise((resolve) => {
     let worker: Worker;
     try {
       worker = new Worker(new URL("./codeWorker.ts", import.meta.url), { type: "module" });
     } catch {
-      resolve(runUserFunction(code, fnName, cases));
+      resolve(runUserFunction(code, fnName, cases, lang));
       return;
     }
     const timer = window.setTimeout(() => {
       worker.terminate();
       resolve({
         ok: false,
-        message: "Koden tog för lång tid. Kolla om en loop aldrig tar slut.",
+        message: say(lang, ui.codeSlow),
         results: [],
         logs: [],
       });
@@ -30,8 +32,8 @@ export function runCode(code: string, fnName: string, cases: CodeCase[]): Promis
     worker.onerror = () => {
       window.clearTimeout(timer);
       worker.terminate();
-      resolve(runUserFunction(code, fnName, cases));
+      resolve(runUserFunction(code, fnName, cases, lang));
     };
-    worker.postMessage({ code, fnName, cases });
+    worker.postMessage({ code, fnName, cases, lang });
   });
 }

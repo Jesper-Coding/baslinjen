@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import type { Block } from "./content/types";
+import { useLang } from "./i18n";
 import type { Cell } from "./lib/sqlGrade";
+import { say, ui } from "./ui";
 
 export function Rich({ text }: { text: string }) {
   const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
@@ -76,23 +78,25 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
   );
 }
 
-export function formatCell(value: Cell): string {
+export function formatCell(value: Cell, lang: "sv" | "en"): string {
   if (value === null) return "NULL";
   if (typeof value === "number") {
-    return new Intl.NumberFormat("sv-SE", { maximumFractionDigits: 2 }).format(value);
+    return new Intl.NumberFormat(lang === "en" ? "en-GB" : "sv-SE", { maximumFractionDigits: 2 }).format(value);
   }
   return value;
 }
 
-export function kronor(amount: number): string {
-  return `${new Intl.NumberFormat("sv-SE").format(amount)} kr`;
+export function kronor(amount: number, lang: "sv" | "en"): string {
+  return `${new Intl.NumberFormat(lang === "en" ? "en-GB" : "sv-SE").format(amount)} kr`;
 }
 
 export function ResultTable({ columns, rows }: { columns: string[]; rows: Cell[][] }) {
-  if (columns.length === 0) return <p className="muted">Frågan gav inga kolumner.</p>;
+  const lang = useLang();
+  if (columns.length === 0) return <p className="muted">{say(lang, ui.noColumns)}</p>;
+  const caption = say(lang, rows.length === 1 ? ui.oneRow : ui.manyRows, { count: rows.length });
   return (
     <div className="table-wrap">
-      <p className="caption">{rows.length} rader. Dra i sidled om tabellen är bredare än skärmen.</p>
+      <p className="caption">{caption}</p>
       <table>
         <thead>
           <tr>
@@ -106,14 +110,14 @@ export function ResultTable({ columns, rows }: { columns: string[]; rows: Cell[]
             <tr key={index}>
               {row.map((cell, cellIndex) => (
                 <td key={cellIndex} className={cell === null ? "null" : undefined}>
-                  {formatCell(cell)}
+                  {formatCell(cell, lang)}
                 </td>
               ))}
             </tr>
           ))}
         </tbody>
       </table>
-      {rows.length > 40 ? <p className="caption">Visar 40 av {rows.length} rader.</p> : null}
+      {rows.length > 40 ? <p className="caption">{say(lang, ui.showingRows, { count: rows.length })}</p> : null}
     </div>
   );
 }

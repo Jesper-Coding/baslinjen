@@ -1,15 +1,18 @@
-import { useState, type KeyboardEvent } from "react";
-import { TABLES } from "./content/database";
+import { useEffect, useState, type KeyboardEvent } from "react";
+import { useCatalog } from "./catalog";
 import type { ChoiceExercise, CodeExercise, JournalExercise, JournalLine, Question, SqlExercise } from "./content/types";
-import { checkSql, runSelect } from "./lib/sqlEngine";
-import type { Table } from "./lib/sqlGrade";
-import { runCode } from "./lib/runCode";
+import { useLang } from "./i18n";
 import type { CodeGrade } from "./lib/codeGrade";
 import { gradeJournal } from "./lib/journalGrade";
-import { answerQuestion, clearAnswer, loadDraft, markPassed, saveDraft, useProgress } from "./progress";
+import { runCode } from "./lib/runCode";
+import { checkSql, runSelect } from "./lib/sqlEngine";
+import type { Table } from "./lib/sqlGrade";
+import { answerQuestion, clearAnswer, getProgress, loadDraft, markPassed, saveDraft, useProgress } from "./progress";
 import { ResultTable, Status, kronor } from "./text";
+import { say, ui } from "./ui";
 
 export function SqlExerciseCard({ exercise }: { exercise: SqlExercise }) {
+  const lang = useLang();
   const progress = useProgress();
   const [sql, setSql] = useState(() => loadDraft("sql", exercise.id, exercise.starter));
   const [table, setTable] = useState<Table | null>(null);
@@ -19,6 +22,14 @@ export function SqlExerciseCard({ exercise }: { exercise: SqlExercise }) {
   const [busy, setBusy] = useState(false);
   const [showSolution, setShowSolution] = useState(false);
   const [showHint, setShowHint] = useState(false);
+  const t = (copy: { sv: string; en: string }, vars?: Record<string, string | number>) => say(lang, copy, vars);
+
+  useEffect(() => {
+    setMessage(null);
+    setTable(null);
+    setExpected(null);
+    setOk(getProgress().passed[exercise.id] ? true : null);
+  }, [lang, exercise.id]);
 
   function update(value: string) {
     setSql(value);
@@ -27,7 +38,7 @@ export function SqlExerciseCard({ exercise }: { exercise: SqlExercise }) {
 
   async function run() {
     setBusy(true);
-    const result = await runSelect(sql);
+    const result = await runSelect(sql, lang);
     setBusy(false);
     if (!result.ok) {
       setTable(null);
@@ -39,12 +50,12 @@ export function SqlExerciseCard({ exercise }: { exercise: SqlExercise }) {
     setTable(result.table);
     setExpected(null);
     setOk(null);
-    setMessage("Frågan kördes. Kontrollera när du vill jämföra med facit.");
+    setMessage(t(ui.sqlRan));
   }
 
   async function check() {
     setBusy(true);
-    const grade = await checkSql(sql, exercise.solution, exercise.orderMatters);
+    const grade = await checkSql(sql, exercise.solution, exercise.orderMatters, lang);
     setBusy(false);
     setTable(grade.actual);
     setExpected(grade.ok ? null : grade.expected);
@@ -70,7 +81,7 @@ export function SqlExerciseCard({ exercise }: { exercise: SqlExercise }) {
 
   return (
     <section className="card lab">
-      <p className="kicker">SQL-övning</p>
+      <p className="kicker">{t(ui.sqlExercise)}</p>
       <h3>{exercise.title}</h3>
       <p>{exercise.prompt}</p>
       <textarea
@@ -83,24 +94,24 @@ export function SqlExerciseCard({ exercise }: { exercise: SqlExercise }) {
         onChange={(event) => update(event.target.value)}
         onKeyDown={onKeyDown}
       />
-      <p className="caption">På datorn: Ctrl eller Cmd + Enter kontrollerar frågan.</p>
+      <p className="caption">{t(ui.runHint)}</p>
       <div className="row">
         <button className="btn" type="button" onClick={() => void run()} disabled={busy}>
-          Kör fråga
+          {t(ui.runQuery)}
         </button>
         <button className="btn primary" type="button" onClick={() => void check()} disabled={busy}>
-          Kontrollera
+          {t(ui.check)}
         </button>
       </div>
       <div className="row">
         <button className="btn ghost" type="button" onClick={() => setShowHint((value) => !value)}>
-          {showHint ? "Dölj tips" : "Visa tips"}
+          {showHint ? t(ui.hideHint) : t(ui.showHint)}
         </button>
         <button className="btn ghost" type="button" onClick={() => setShowSolution((value) => !value)}>
-          {showSolution ? "Dölj lösning" : "Visa lösning"}
+          {showSolution ? t(ui.hideSolution) : t(ui.showSolution)}
         </button>
         <button className="btn ghost" type="button" onClick={() => update(exercise.starter)}>
-          Återställ
+          {t(ui.resetCode)}
         </button>
       </div>
       {showHint ? <p className="note">{exercise.hint}</p> : null}
@@ -109,13 +120,13 @@ export function SqlExerciseCard({ exercise }: { exercise: SqlExercise }) {
       {message && ok === null ? <p className="status">{message}</p> : null}
       {table ? (
         <>
-          <h4>Ditt resultat</h4>
+          <h4>{t(ui.yourResult)}</h4>
           <ResultTable columns={table.columns} rows={table.rows} />
         </>
       ) : null}
       {expected ? (
         <>
-          <h4>Förväntat resultat</h4>
+          <h4>{t(ui.expectedResult)}</h4>
           <ResultTable columns={expected.columns} rows={expected.rows} />
         </>
       ) : null}
@@ -124,13 +135,16 @@ export function SqlExerciseCard({ exercise }: { exercise: SqlExercise }) {
 }
 
 export function FreeSql() {
+  const lang = useLang();
+  const { tables } = useCatalog();
   const [sql, setSql] = useState("SELECT * FROM forening");
   const [table, setTable] = useState<Table | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
+  const t = (copy: { sv: string; en: string }) => say(lang, copy);
 
   async function run() {
-    const result = await runSelect(sql);
+    const result = await runSelect(sql, lang);
     if (!result.ok) {
       setTable(null);
       setMessage(result.message);
@@ -142,20 +156,28 @@ export function FreeSql() {
 
   return (
     <section className="card lab">
-      <h3>Prova en egen fråga</h3>
-      <p>Alla föreningar, personer och belopp är påhittade. Frågan läser bara.</p>
-      <textarea className="editor" value={sql} spellCheck={false} autoCapitalize="off" autoCorrect="off" aria-label="Egen SQL-fråga" onChange={(event) => setSql(event.target.value)} />
+      <h3>{t(ui.ownQuery)}</h3>
+      <p>{t(ui.ownQueryBody)}</p>
+      <textarea
+        className="editor"
+        value={sql}
+        spellCheck={false}
+        autoCapitalize="off"
+        autoCorrect="off"
+        aria-label={t(ui.ownQueryLabel)}
+        onChange={(event) => setSql(event.target.value)}
+      />
       <div className="row">
         <button className="btn primary" type="button" onClick={() => void run()}>
-          Kör fråga
+          {t(ui.runQuery)}
         </button>
         <button className="btn ghost" type="button" onClick={() => setOpen((value) => !value)}>
-          {open ? "Dölj tabeller" : "Visa tabeller"}
+          {open ? t(ui.hideTables) : t(ui.showTables)}
         </button>
       </div>
       {open ? (
         <ul className="schema">
-          {TABLES.map((tableInfo) => (
+          {tables.map((tableInfo) => (
             <li key={tableInfo.name}>
               <strong>{tableInfo.name}</strong>
               <span>{tableInfo.columns}</span>
@@ -171,11 +193,17 @@ export function FreeSql() {
 }
 
 export function CodeExerciseCard({ exercise }: { exercise: CodeExercise }) {
+  const lang = useLang();
   const progress = useProgress();
   const [code, setCode] = useState(() => loadDraft("code", exercise.id, exercise.starter));
   const [grade, setGrade] = useState<CodeGrade | null>(null);
   const [busy, setBusy] = useState(false);
   const [showSolution, setShowSolution] = useState(false);
+  const t = (copy: { sv: string; en: string }, vars?: Record<string, string | number>) => say(lang, copy, vars);
+
+  useEffect(() => {
+    setGrade(null);
+  }, [lang, exercise.id]);
 
   function update(value: string) {
     setCode(value);
@@ -184,7 +212,7 @@ export function CodeExerciseCard({ exercise }: { exercise: CodeExercise }) {
 
   async function check() {
     setBusy(true);
-    const result = await runCode(code, exercise.fnName, exercise.cases);
+    const result = await runCode(code, exercise.fnName, exercise.cases, lang);
     setBusy(false);
     setGrade(result);
     if (result.ok) markPassed(exercise.id);
@@ -192,31 +220,45 @@ export function CodeExerciseCard({ exercise }: { exercise: CodeExercise }) {
 
   return (
     <section className="card lab">
-      <p className="kicker">Kodövning</p>
+      <p className="kicker">{t(ui.codeExercise)}</p>
       <h3>{exercise.title}</h3>
       <p>{exercise.prompt}</p>
-      <textarea className="editor" value={code} spellCheck={false} autoCapitalize="off" autoCorrect="off" aria-label={exercise.title} onChange={(event) => update(event.target.value)} />
+      <textarea
+        className="editor"
+        value={code}
+        spellCheck={false}
+        autoCapitalize="off"
+        autoCorrect="off"
+        aria-label={exercise.title}
+        onChange={(event) => update(event.target.value)}
+      />
       <div className="row">
         <button className="btn primary" type="button" onClick={() => void check()} disabled={busy}>
-          Kör och kontrollera
+          {t(ui.runCheck)}
         </button>
         <button className="btn ghost" type="button" onClick={() => setShowSolution((value) => !value)}>
-          {showSolution ? "Dölj lösning" : "Visa lösning"}
+          {showSolution ? t(ui.hideSolution) : t(ui.showSolution)}
         </button>
         <button className="btn ghost" type="button" onClick={() => update(exercise.starter)}>
-          Återställ
+          {t(ui.resetCode)}
         </button>
       </div>
       <p className="note">{exercise.hint}</p>
       {showSolution ? <pre className="sample">{exercise.solution}</pre> : null}
       {grade ? <Status ok={grade.ok}>{grade.message}</Status> : null}
-      {progress.passed[exercise.id] && !grade ? <Status ok>Övningen är redan klar på den här enheten.</Status> : null}
+      {progress.passed[exercise.id] && !grade ? <Status ok>{t(ui.alreadyDone)}</Status> : null}
       {grade && grade.results.length > 0 ? (
         <ul className="cases">
           {grade.results.map((result) => (
             <li key={result.label} className={result.pass ? "ok" : "bad"}>
               <strong>{result.label}</strong>
-              <span>{result.pass ? "Rätt" : result.error ? result.error : `Du fick ${preview(result.actual)}. Förväntat: ${preview(result.expected)}.`}</span>
+              <span>
+                {result.pass
+                  ? t(ui.correct)
+                  : result.error
+                    ? result.error
+                    : t(ui.gotExpected, { actual: preview(result.actual), expected: preview(result.expected) })}
+              </span>
             </li>
           ))}
         </ul>
@@ -236,6 +278,7 @@ function preview(value: unknown): string {
 }
 
 export function JournalCard({ exercise }: { exercise: JournalExercise }) {
+  const lang = useLang();
   const progress = useProgress();
   const [lines, setLines] = useState<JournalLine[]>(() => {
     const saved = loadDraft("journal", exercise.id, "");
@@ -252,6 +295,12 @@ export function JournalCard({ exercise }: { exercise: JournalExercise }) {
   const [amount, setAmount] = useState("");
   const [message, setMessage] = useState<string | null>(null);
   const [ok, setOk] = useState<boolean | null>(progress.passed[exercise.id] ? true : null);
+  const t = (copy: { sv: string; en: string }) => say(lang, copy);
+
+  useEffect(() => {
+    setMessage(null);
+    setOk(getProgress().passed[exercise.id] ? true : null);
+  }, [lang, exercise.id]);
 
   function persist(next: JournalLine[]) {
     setLines(next);
@@ -262,7 +311,7 @@ export function JournalCard({ exercise }: { exercise: JournalExercise }) {
     const value = Number(amount.replace(/\s/g, "").replace(",", "."));
     if (!Number.isInteger(value) || value <= 0) {
       setOk(false);
-      setMessage("Skriv beloppet i hela kronor.");
+      setMessage(t(ui.wholeKronor));
       return;
     }
     persist([...lines, { side, account, amount: value }]);
@@ -272,7 +321,7 @@ export function JournalCard({ exercise }: { exercise: JournalExercise }) {
   }
 
   function check() {
-    const grade = gradeJournal(lines, exercise.lines);
+    const grade = gradeJournal(lines, exercise.lines, lang);
     setOk(grade.ok);
     setMessage(grade.message);
     if (grade.ok) markPassed(exercise.id);
@@ -282,31 +331,31 @@ export function JournalCard({ exercise }: { exercise: JournalExercise }) {
 
   return (
     <section className="card lab">
-      <p className="kicker">Bokför</p>
+      <p className="kicker">{t(ui.postEntry)}</p>
       <h3>{exercise.title}</h3>
       <p>{exercise.prompt}</p>
       {lines.length > 0 ? (
         <ul className="journal">
           {lines.map((line, index) => (
             <li key={`${line.side}-${line.account}-${index}`}>
-              <span className={line.side}>{line.side === "debet" ? "Debet" : "Kredit"}</span>
+              <span className={line.side}>{line.side === "debet" ? t(ui.debit) : t(ui.credit)}</span>
               <span>{labelFor(line.account)}</span>
-              <span className="num">{kronor(line.amount)}</span>
+              <span className="num">{kronor(line.amount, lang)}</span>
               <button type="button" className="btn ghost" onClick={() => persist(lines.filter((_, lineIndex) => lineIndex !== index))}>
-                Ta bort
+                {t(ui.remove)}
               </button>
             </li>
           ))}
         </ul>
       ) : (
-        <p className="muted">Inga rader ännu. Debet och kredit ska bli lika stora.</p>
+        <p className="muted">{t(ui.noLines)}</p>
       )}
-      <div className="side-toggle" role="group" aria-label="Sida">
+      <div className="side-toggle" role="group" aria-label={t(ui.side)}>
         <button type="button" className={side === "debet" ? "on" : ""} onClick={() => setSide("debet")}>
-          Debet
+          {t(ui.debit)}
         </button>
         <button type="button" className={side === "kredit" ? "on" : ""} onClick={() => setSide("kredit")}>
-          Kredit
+          {t(ui.credit)}
         </button>
       </div>
       <div className="account-list">
@@ -317,15 +366,15 @@ export function JournalCard({ exercise }: { exercise: JournalExercise }) {
         ))}
       </div>
       <label className="amount">
-        Belopp i kronor
+        {t(ui.amountLabel)}
         <input inputMode="numeric" value={amount} onChange={(event) => setAmount(event.target.value)} />
       </label>
       <div className="row">
         <button className="btn" type="button" onClick={addLine}>
-          Lägg till rad
+          {t(ui.addLine)}
         </button>
         <button className="btn primary" type="button" onClick={check}>
-          Kontrollera
+          {t(ui.check)}
         </button>
       </div>
       {message && ok !== null ? <Status ok={ok}>{message}</Status> : null}
@@ -335,9 +384,11 @@ export function JournalCard({ exercise }: { exercise: JournalExercise }) {
 }
 
 export function ChoiceCard({ exercise }: { exercise: ChoiceExercise }) {
+  const lang = useLang();
   const progress = useProgress();
   const [picked, setPicked] = useState<string | null>(null);
   const correct = picked === exercise.correctId || Boolean(progress.passed[exercise.id] && picked === null);
+  const t = (copy: { sv: string; en: string }) => say(lang, copy);
 
   function choose(id: string) {
     setPicked(id);
@@ -346,7 +397,7 @@ export function ChoiceCard({ exercise }: { exercise: ChoiceExercise }) {
 
   return (
     <section className="card lab">
-      <p className="kicker">{exercise.mode === "prompt" ? "Välj prompt" : "Granska svaret"}</p>
+      <p className="kicker">{exercise.mode === "prompt" ? t(ui.choosePrompt) : t(ui.reviewAnswer)}</p>
       <h3>{exercise.title}</h3>
       <p>{exercise.intro}</p>
       {exercise.artifact ? (
@@ -368,9 +419,9 @@ export function ChoiceCard({ exercise }: { exercise: ChoiceExercise }) {
         })}
       </div>
       {picked ? (
-        <Status ok={picked === exercise.correctId}>{picked === exercise.correctId ? "Rätt val." : "Inte det bästa valet. Läs förklaringen och prova igen."}</Status>
+        <Status ok={picked === exercise.correctId}>{picked === exercise.correctId ? t(ui.rightChoice) : t(ui.wrongChoice)}</Status>
       ) : correct ? (
-        <Status ok>Övningen är redan klar på den här enheten.</Status>
+        <Status ok>{t(ui.alreadyDone)}</Status>
       ) : null}
       {picked || progress.passed[exercise.id] ? <p className="explain">{exercise.explanation}</p> : null}
     </section>
@@ -378,19 +429,19 @@ export function ChoiceCard({ exercise }: { exercise: ChoiceExercise }) {
 }
 
 export function Quiz({ questionIds, questions }: { questionIds: string[]; questions: Question[] }) {
+  const lang = useLang();
   const progress = useProgress();
   const ordered = questionIds.map((id) => questions.find((question) => question.id === id)).filter((question): question is Question => Boolean(question));
+  const t = (copy: { sv: string; en: string }, vars?: Record<string, string | number>) => say(lang, copy, vars);
   return (
     <section className="card">
-      <h3>Quiz</h3>
-      <p className="muted">Svara och läs förklaringen. Fel svar hamnar under Repetera tills du svarar rätt.</p>
+      <h3>{t(ui.quiz)}</h3>
+      <p className="muted">{t(ui.quizIntro)}</p>
       {ordered.map((question, index) => {
         const answer = progress.answers[question.id];
         return (
           <article key={question.id} className="quiz">
-            <h4>
-              Fråga {index + 1} av {ordered.length}
-            </h4>
+            <h4>{t(ui.questionN, { n: index + 1, total: ordered.length })}</h4>
             <p>{question.prompt}</p>
             <div className="choice-grid">
               {question.choices.map((choice) => {
@@ -413,7 +464,7 @@ export function Quiz({ questionIds, questions }: { questionIds: string[]; questi
             {answer ? <p className="explain">{question.explanation}</p> : null}
             {answer && !answer.correct ? (
               <button className="btn ghost" type="button" onClick={() => clearAnswer(question.id)}>
-                Försök igen
+                {t(ui.tryAgain)}
               </button>
             ) : null}
           </article>
