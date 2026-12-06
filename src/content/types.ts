@@ -1,4 +1,4 @@
-export type TrackId = "sql" | "programmering" | "redovisning" | "analys" | "ai";
+export type TrackId = "sql" | "programmering" | "redovisning" | "redovisning-usa" | "analys" | "ai";
 
 export type LevelId = "nyborjare" | "mellan" | "avancerad";
 
@@ -89,6 +89,11 @@ export type JournalExercise = {
   accounts: { id: string; label: string }[];
   lines: JournalLine[];
   explanation: string;
+  /**
+   * Unit for the amounts. Omitted means kronor, which the Swedish track uses.
+   * US GAAP exercises use whole dollars.
+   */
+  currency?: "kr" | "usd";
 };
 
 export type ChoiceExercise = {

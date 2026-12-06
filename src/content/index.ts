@@ -1,4 +1,5 @@
 import { accountingLessons, accountingQuestions, journalExercises } from "./accounting";
+import { usJournalExercises, usLessons, usQuestions } from "./accounting-us";
 import { aiLessons, aiQuestions, choiceExercises } from "./ai";
 import { analysisLessons, analysisQuestions } from "./analysis";
 import { codeExercises, programmingLessons, programmingQuestions } from "./programming";
@@ -26,9 +27,15 @@ export const tracks: Track[] = [
   },
   {
     id: "redovisning",
-    title: "Redovisning",
-    kicker: "Bokför rätt",
-    blurb: "Debet och kredit, BAS, moms, periodisering, reskontra och bokslut.",
+    title: "Redovisning Sverige",
+    kicker: "Svenska regler",
+    blurb: "Aktiebolag, enskild firma och förening: BAS, moms, löner, lager, avskrivning, periodisering och bokslut enligt K2 eller K3.",
+  },
+  {
+    id: "redovisning-usa",
+    title: "Redovisning USA",
+    kicker: "US GAAP",
+    blurb: "Dubbel bokföring, de fyra rapporterna, lager, leasing och ASC 606. En exempelkontoplan, inte en nationell standard.",
   },
   {
     id: "analys",
@@ -50,6 +57,7 @@ export const lessons: Lesson[] = [
   ...accountingLessons,
   ...analysisLessons,
   ...aiLessons,
+  ...usLessons,
 ];
 
 export const questions: Question[] = [
@@ -58,7 +66,10 @@ export const questions: Question[] = [
   ...accountingQuestions,
   ...analysisQuestions,
   ...aiQuestions,
+  ...usQuestions,
 ];
+
+journalExercises.push(...usJournalExercises);
 
 export { sqlExercises, codeExercises, journalExercises, choiceExercises };
 
@@ -153,6 +164,21 @@ export const sources = [
   },
   {
     title: "Bolagsskatt",
-    detail: "Skatteverket: statlig inkomstskatt för juridiska personer är 20,6 procent. Övningen bokför skatten i ett påhittat aktiebolag. En bostadsrättsförening som är privatbostadsföretag är inskränkt skattskyldig, och den bedömningen görs inte i övningen.",
+    detail: "Skatteverket: statlig inkomstskatt för juridiska personer är 20,6 procent. Övningen bokför skatten i ett påhittat aktiebolag. En bostadsrättsförening som är privatbostadsföretag är inskränkt skattskyldig, och den bedömningen görs inte i övningen. En enskild firma betalar inte bolagsskatt. Ägaren beskattas för överskottet, och egenavgifter tillkommer.",
+  },
+  {
+    title: "Löner och arbetsgivaravgifter",
+    detail:
+      "Skatteverket: arbetsgivardeklaration, personalskatt och arbetsgivaravgifter. Den allmänna satsen 31,42 procent i lektionen är den fulla sats som gällt i flera år. Nedsättning för unga och äldre, och åldersgränserna, ändras. Preliminärskatten i exemplet är ett räknetal, inte en skattetabell. Kontona 2710, 2731, 7210 och 7510 följer vanliga BAS-namn. Följ bolagets kontoplan.",
+  },
+  {
+    title: "K2 och K3 för bolag",
+    detail:
+      "K2 är BFNAR 2016:10 och K3 är BFNAR 2012:1. Ett mindre onoterat aktiebolag får ofta välja. Ett större företag enligt årsredovisningslagen ska använda K3. Gränserna har höjts och står i lagen. En enskild näringsidkare får under en omsättningsgräns i bokföringslagen avsluta med förenklat årsbokslut. Gränsen har länge varit 3 miljoner kronor. Kontrollera beloppet om du bokför ett senare år.",
+  },
+  {
+    title: "US GAAP",
+    detail:
+      "FASB Accounting Standards Codification är källan för icke-statlig US GAAP. Lektionerna nämner bland annat ASC 230, 326, 330, 360, 606, 810 och 842. Exempelkontoplanen är påhittad. Det finns ingen nationell kontoplan som BAS. Beloppen är hela dollar. Sales tax, MACRS, bonus depreciation, nexus-trösklar och den federala bolagsskattesatsen är skatteregler och kan ändras. SOX gäller i huvudsak bolag som rapporterar till SEC.",
   },
 ];

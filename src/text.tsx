@@ -86,8 +86,14 @@ export function formatCell(value: Cell, lang: "sv" | "en"): string {
   return value;
 }
 
+export function money(amount: number, lang: "sv" | "en", currency: "kr" | "usd" = "kr"): string {
+  const formatted = new Intl.NumberFormat(lang === "en" ? "en-GB" : "sv-SE").format(amount);
+  if (currency === "usd") return lang === "en" ? `$${formatted}` : `${formatted} dollar`;
+  return `${formatted} kr`;
+}
+
 export function kronor(amount: number, lang: "sv" | "en"): string {
-  return `${new Intl.NumberFormat(lang === "en" ? "en-GB" : "sv-SE").format(amount)} kr`;
+  return money(amount, lang, "kr");
 }
 
 export function ResultTable({ columns, rows }: { columns: string[]; rows: Cell[][] }) {

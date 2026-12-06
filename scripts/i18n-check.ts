@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { SEED_SQL } from "../src/content/database";
 import { accountingLessonsEn, accountingQuestionsEn, journalExercisesEn } from "../src/content/en/accounting";
+import { usJournalExercisesEn, usLessonsEn, usQuestionsEn } from "../src/content/en/accounting-us";
 import { aiLessonsEn, aiQuestionsEn, choiceExercisesEn } from "../src/content/en/ai";
 import { analysisLessonsEn, analysisQuestionsEn } from "../src/content/en/analysis";
 import { levelsEn, sourcesEn, tablesEn, tracksEn } from "../src/content/en/meta";
@@ -26,6 +27,7 @@ const lessonEn: Record<string, LessonText> = {
   ...sqlLessonsEn,
   ...programmingLessonsEn,
   ...accountingLessonsEn,
+  ...usLessonsEn,
   ...analysisLessonsEn,
   ...aiLessonsEn,
 };
@@ -33,6 +35,7 @@ const questionEn: Record<string, QuestionText> = {
   ...sqlQuestionsEn,
   ...programmingQuestionsEn,
   ...accountingQuestionsEn,
+  ...usQuestionsEn,
   ...analysisQuestionsEn,
   ...aiQuestionsEn,
 };
@@ -339,9 +342,10 @@ export function checkTranslations(check: (name: string, ok: boolean, detail?: st
     });
   }
 
-  keysMatch("verifikation", journalExercises.map((exercise) => exercise.id), journalExercisesEn);
+  const journalEn = { ...journalExercisesEn, ...usJournalExercisesEn };
+  keysMatch("verifikation", journalExercises.map((exercise) => exercise.id), journalEn);
   for (const exercise of journalExercises) {
-    const en: JournalText | undefined = journalExercisesEn[exercise.id];
+    const en: JournalText | undefined = journalEn[exercise.id];
     if (!en) continue;
     prose(`verifikation ${exercise.id} titel`, exercise.title, en.title);
     prose(`verifikation ${exercise.id} uppgift`, exercise.prompt, en.prompt);

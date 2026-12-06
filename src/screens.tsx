@@ -121,7 +121,9 @@ export function TrackScreen({ trackId }: { trackId: string }) {
       <p className="lede">{track.blurb}</p>
       <p className="muted">{t(ui.levelRule, { done, total: list.length })}</p>
       <LevelMeters list={list} progress={progress} />
-      {track.id === "sql" || track.id === "ai" ? <p className="note">{t(ui.fictional)}</p> : null}
+      {track.id === "sql" || track.id === "ai" || track.id === "redovisning" || track.id === "redovisning-usa" ? (
+        <p className="note">{t(ui.fictional)}</p>
+      ) : null}
       {catalog.levels.map((level) => {
         const items = list.filter((lesson) => lesson.level === level.id);
         if (items.length === 0) return null;
