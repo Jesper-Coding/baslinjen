@@ -302,6 +302,7 @@ export const moreSqlLessons: Lesson[] = [
     trackId: "sql",
     level: "mellan",
     title: "CASE och NULL",
+    video: { sv: "videos/sql-08-case-null.sv.mp4", en: "videos/sql-08-case-null.en.mp4" },
     minutes: 8,
     lede: "CASE döper om värden. NULL är ett saknat värde, och det följer inte vanliga jämförelser.",
     blocks: [
@@ -349,6 +350,7 @@ export const moreSqlLessons: Lesson[] = [
     trackId: "sql",
     level: "avancerad",
     title: "Subfrågor och JOIN-fällor",
+    video: { sv: "videos/sql-09-subqueries.sv.mp4", en: "videos/sql-09-subqueries.en.mp4" },
     minutes: 9,
     lede: "En fråga kan använda svaret från en annan. En JOIN kan också multiplicera rader så att summan blir för stor.",
     blocks: [
@@ -398,6 +400,7 @@ export const moreSqlLessons: Lesson[] = [
     trackId: "sql",
     level: "avancerad",
     title: "CTE: namnge ett mellanresultat",
+    video: { sv: "videos/sql-10-cte.sv.mp4", en: "videos/sql-10-cte.en.mp4" },
     minutes: 8,
     lede: "WITH ger ett steg ett namn, så att nästa del av frågan kan läsa det utan att nästla parenteser.",
     blocks: [
@@ -438,6 +441,7 @@ export const moreSqlLessons: Lesson[] = [
     trackId: "sql",
     level: "avancerad",
     title: "Fönsterfunktioner",
+    video: { sv: "videos/sql-11-window.sv.mp4", en: "videos/sql-11-window.en.mp4" },
     minutes: 9,
     lede: "Ett fönster räknar över flera rader och lämnar ändå kvar månadens egen rad.",
     blocks: [
@@ -482,6 +486,7 @@ export const moreSqlLessons: Lesson[] = [
     trackId: "sql",
     level: "avancerad",
     title: "Index, planer, vyer och datakvalitet",
+    video: { sv: "videos/sql-12-data-quality.sv.mp4", en: "videos/sql-12-data-quality.en.mp4" },
     minutes: 8,
     lede: "Rätt svar beror på raderna. Index och vyer ändrar inte ett fel i underlaget.",
     blocks: [
