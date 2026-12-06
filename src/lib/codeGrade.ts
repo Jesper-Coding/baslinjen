@@ -1,4 +1,6 @@
 import type { CodeCase } from "../content/types";
+import type { Lang } from "../i18n";
+import { say, ui } from "../ui";
 
 export type CaseResult = {
   label: string;
@@ -41,9 +43,9 @@ function preview(value: unknown): string {
   }
 }
 
-function withTimeout<T>(work: Promise<T>, ms: number): Promise<T> {
+function withTimeout<T>(work: Promise<T>, ms: number, lang: Lang): Promise<T> {
   return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error("Tiden tog slut")), ms);
+    const timer = setTimeout(() => reject(new Error(say(lang, ui.codeTimeout))), ms);
     work.then(
       (value) => {
         clearTimeout(timer);
@@ -57,9 +59,9 @@ function withTimeout<T>(work: Promise<T>, ms: number): Promise<T> {
   });
 }
 
-export async function runUserFunction(code: string, fnName: string, cases: CodeCase[]): Promise<CodeGrade> {
+export async function runUserFunction(code: string, fnName: string, cases: CodeCase[], lang: Lang = "sv"): Promise<CodeGrade> {
   if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(fnName)) {
-    return { ok: false, message: "Ogiltigt funktionsnamn.", results: [], logs: [] };
+    return { ok: false, message: say(lang, ui.codeBadName), results: [], logs: [] };
   }
   const logs: string[] = [];
   const consoleObj = {
@@ -69,24 +71,25 @@ export async function runUserFunction(code: string, fnName: string, cases: CodeC
   };
   let fn: (...args: unknown[]) => unknown;
   try {
+    const missing = say(lang, ui.codeMissingFn, { name: fnName });
     const factory = new Function(
       "console",
-      `"use strict";\n${code}\n; if (typeof ${fnName} !== "function") throw new Error("Funktionen ${fnName} saknas. Döp den exakt så.");\nreturn ${fnName};`,
+      `"use strict";\n${code}\n; if (typeof ${fnName} !== "function") throw new Error(${JSON.stringify(missing)});\nreturn ${fnName};`,
     ) as (console: { log: (...args: unknown[]) => void }) => (...args: unknown[]) => unknown;
     fn = factory(consoleObj);
   } catch (error) {
-    const detail = error instanceof Error ? error.message : "Okänt fel";
-    return { ok: false, message: `Koden gick inte att läsa: ${detail}`, results: [], logs };
+    const detail = error instanceof Error ? error.message : say(lang, ui.unknownError);
+    return { ok: false, message: say(lang, ui.codeParse, { detail }), results: [], logs };
   }
 
   const results: CaseResult[] = [];
   for (const testCase of cases) {
     try {
-      const actual = await withTimeout(Promise.resolve(fn(...testCase.args)), 400);
+      const actual = await withTimeout(Promise.resolve(fn(...testCase.args)), 400, lang);
       const pass = deepEqual(actual, testCase.expected);
       results.push({ label: testCase.label, pass, actual, expected: testCase.expected });
     } catch (error) {
-      const detail = error instanceof Error ? error.message : "Okänt fel";
+      const detail = error instanceof Error ? error.message : say(lang, ui.unknownError);
       results.push({ label: testCase.label, pass: false, actual: undefined, expected: testCase.expected, error: detail });
     }
   }
@@ -95,7 +98,7 @@ export async function runUserFunction(code: string, fnName: string, cases: CodeC
   const ok = results.length > 0 && passed === results.length;
   return {
     ok,
-    message: ok ? "Rätt. Alla exempel gick igenom." : `${passed} av ${results.length} exempel stämde.`,
+    message: ok ? say(lang, ui.codeAll) : say(lang, ui.codeSome, { passed, total: results.length }),
     results,
     logs,
   };

@@ -1,33 +1,17 @@
 import { useEffect, useState } from "react";
-import {
-  choiceById,
-  codeById,
-  exerciseIds,
-  journalById,
-  lessonById,
-  lessons,
-  lessonsFor,
-  levels,
-  questions,
-  sources,
-  sqlById,
-  trackById,
-  tracks,
-} from "./content/index";
-import type { Lesson, TrackId } from "./content/types";
-import type { ProgressState } from "./progress";
+import { useCatalog } from "./catalog";
+import { questions } from "./content/index";
+import type { Lesson } from "./content/types";
+import { useLang } from "./i18n";
+import { formatLongDate } from "./lib/dates";
 import { ChoiceCard, CodeExerciseCard, FreeSql, JournalCard, Quiz, SqlExerciseCard } from "./labs";
-import { lessonStats, useProgress, visibleStreak, resetProgress } from "./progress";
+import type { ProgressState } from "./progress";
+import { lessonStats, resetProgress, useProgress, visibleStreak } from "./progress";
 import { Blocks } from "./text";
-import { formatSwedishDate } from "./lib/dates";
-
-const trackIds: TrackId[] = ["sql", "programmering", "redovisning", "analys", "ai"];
-
-function levelTitle(id: Lesson["level"]): string {
-  return levels.find((level) => level.id === id)?.title ?? id;
-}
+import { say, ui } from "./ui";
 
 function LevelMeters({ list, progress }: { list: Lesson[]; progress: ProgressState }) {
+  const { levels } = useCatalog();
   return (
     <ul className="level-meters">
       {levels.map((level) => {
@@ -50,37 +34,50 @@ function LevelMeters({ list, progress }: { list: Lesson[]; progress: ProgressSta
   );
 }
 
+function LessonVideo({ video }: { video?: { sv?: string; en?: string } }) {
+  const lang = useLang();
+  const raw = video?.[lang];
+  if (!raw) return null;
+  const src = /^https?:\/\//.test(raw) ? raw : `${import.meta.env.BASE_URL}${raw.replace(/^\//, "")}`;
+  return (
+    <figure className="lesson-video">
+      <video controls playsInline preload="metadata" src={src}>
+        {say(lang, ui.videoUnsupported)}
+      </video>
+    </figure>
+  );
+}
+
 export function Dashboard() {
+  const lang = useLang();
+  const catalog = useCatalog();
   const progress = useProgress();
-  const next = lessons.find((lesson) => !lessonStats(lesson, progress).complete) ?? lessons[0];
+  const next = catalog.lessons.find((lesson) => !lessonStats(lesson, progress).complete) ?? catalog.lessons[0];
   const streak = visibleStreak(progress);
-  const done = lessons.filter((lesson) => lessonStats(lesson, progress).complete).length;
+  const done = catalog.lessons.filter((lesson) => lessonStats(lesson, progress).complete).length;
+  const t = (copy: { sv: string; en: string }, vars?: Record<string, string | number>) => say(lang, copy, vars);
 
   return (
     <div className="stack">
       <section className="hero">
-        <p className="kicker">Mot systemekonom</p>
-        <h1>Välkommen.</h1>
-        <p>
-          Korta pass i SQL, programmering, redovisning, analys och AI. Allt sparas i den här enheten. Ingen inloggning.
-        </p>
+        <p className="kicker">{t(ui.kickerGoal)}</p>
+        <h1>{t(ui.welcome)}</h1>
+        <p>{t(ui.hero)}</p>
         <div className="hero-row">
           <p className="streak-large">
             <strong>{streak}</strong>
-            <span>{streak === 1 ? "dag i svit" : "dagar i svit"}</span>
+            <span>{streak === 1 ? t(ui.dayStreak) : t(ui.daysStreak)}</span>
           </p>
-          <p className="muted">
-            {done} av {lessons.length} lektioner klara. Svitens dag räknas när du svarar på en fråga eller klarar en övning, i svensk tid.
-          </p>
+          <p className="muted">{t(ui.lessonsDoneLong, { done, total: catalog.lessons.length })}</p>
         </div>
         <a className="btn primary" href={`#/lektion/${next.id}`}>
-          {done === 0 ? "Börja första lektionen" : `Fortsätt: ${next.title}`}
+          {done === 0 ? t(ui.startFirst) : t(ui.continueLesson, { title: next.title })}
         </a>
       </section>
       <InstallHint />
       <div className="track-grid">
-        {tracks.map((track) => {
-          const list = lessonsFor(track.id);
+        {catalog.tracks.map((track) => {
+          const list = catalog.lessonsFor(track.id);
           const complete = list.filter((lesson) => lessonStats(lesson, progress).complete).length;
           const pct = Math.round((complete / list.length) * 100);
           return (
@@ -91,9 +88,7 @@ export function Dashboard() {
               <div className="bar" aria-hidden="true">
                 <span style={{ width: `${pct}%` }} />
               </div>
-              <p className="meta">
-                {complete} av {list.length} lektioner
-              </p>
+              <p className="meta">{t(ui.lessonsOf, { done: complete, total: list.length })}</p>
               <LevelMeters list={list} progress={progress} />
             </a>
           );
@@ -104,31 +99,30 @@ export function Dashboard() {
 }
 
 export function TrackScreen({ trackId }: { trackId: string }) {
-  const track = trackById(trackId);
+  const lang = useLang();
+  const catalog = useCatalog();
   const progress = useProgress();
-  if (!track || !trackIds.includes(track.id)) {
+  const track = catalog.track(trackId);
+  const t = (copy: { sv: string; en: string }, vars?: Record<string, string | number>) => say(lang, copy, vars);
+  if (!track) {
     return (
       <div className="stack">
-        <h1>Spåret finns inte</h1>
-        <a href="#/">Till startsidan</a>
+        <h1>{t(ui.missingTrack)}</h1>
+        <a href="#/">{t(ui.backHome)}</a>
       </div>
     );
   }
-  const list = lessonsFor(track.id);
+  const list = catalog.lessonsFor(track.id);
   const done = list.filter((lesson) => lessonStats(lesson, progress).complete).length;
   return (
     <div className={`stack track-${track.id}`}>
       <p className="kicker">{track.kicker}</p>
       <h1>{track.title}</h1>
       <p className="lede">{track.blurb}</p>
-      <p className="muted">
-        {done} av {list.length} lektioner klara. Nivån är klar när varje lektion i den är klar.
-      </p>
+      <p className="muted">{t(ui.levelRule, { done, total: list.length })}</p>
       <LevelMeters list={list} progress={progress} />
-      {track.id === "sql" || track.id === "ai" ? (
-        <p className="note">Alla föreningar, namn och belopp i exemplen är påhittade.</p>
-      ) : null}
-      {levels.map((level) => {
+      {track.id === "sql" || track.id === "ai" ? <p className="note">{t(ui.fictional)}</p> : null}
+      {catalog.levels.map((level) => {
         const items = list.filter((lesson) => lesson.level === level.id);
         if (items.length === 0) return null;
         const levelDone = items.filter((lesson) => lessonStats(lesson, progress).complete).length;
@@ -138,8 +132,8 @@ export function TrackScreen({ trackId }: { trackId: string }) {
             <div className="level-head">
               <h2>{level.title}</h2>
               <p className="meta">
-                {levelDone === items.length ? "Nivån är klar. " : ""}
-                {levelDone} av {items.length}
+                {levelDone === items.length ? t(ui.levelDonePrefix) : ""}
+                {t(ui.countOf, { done: levelDone, total: items.length })}
               </p>
             </div>
             <p className="muted">{level.text}</p>
@@ -155,15 +149,16 @@ export function TrackScreen({ trackId }: { trackId: string }) {
                         <span className="lesson-meta">
                           <span className={`badge badge-${lesson.level}`}>{level.title}</span>
                           <span>
-                            {lesson.minutes} min{stats.complete ? " · klar" : ""}
+                            {lesson.minutes} {t(ui.minuteShort)}
+                            {stats.complete ? ` · ${t(ui.doneMark)}` : ""}
                           </span>
                           {stats.exerciseTotal > 0 ? (
                             <span>
-                              övning {stats.exercisesPassed}/{stats.exerciseTotal}
+                              {t(ui.exerciseWord)} {stats.exercisesPassed}/{stats.exerciseTotal}
                             </span>
                           ) : null}
                           <span>
-                            quiz {stats.questionsCorrect}/{stats.questionTotal}
+                            {t(ui.quizWord)} {stats.questionsCorrect}/{stats.questionTotal}
                           </span>
                         </span>
                       </span>
@@ -181,72 +176,84 @@ export function TrackScreen({ trackId }: { trackId: string }) {
 }
 
 export function LessonScreen({ lessonId }: { lessonId: string }) {
-  const lesson = lessonById(lessonId);
+  const lang = useLang();
+  const catalog = useCatalog();
   const progress = useProgress();
+  const lesson = catalog.lesson(lessonId);
+  const t = (copy: { sv: string; en: string }, vars?: Record<string, string | number>) => say(lang, copy, vars);
   if (!lesson) {
     return (
       <div className="stack">
-        <h1>Lektionen finns inte</h1>
-        <a href="#/">Till startsidan</a>
+        <h1>{t(ui.missingLesson)}</h1>
+        <a href="#/">{t(ui.backHome)}</a>
       </div>
     );
   }
-  const track = trackById(lesson.trackId);
+  const track = catalog.track(lesson.trackId);
   const stats = lessonStats(lesson, progress);
-  const related = lessonsFor(lesson.trackId);
+  const related = catalog.lessonsFor(lesson.trackId);
   const index = related.findIndex((item) => item.id === lesson.id);
   const next = related[index + 1];
+  const levelTitle = catalog.levels.find((level) => level.id === lesson.level)?.title ?? lesson.level;
 
   return (
     <article className="stack lesson">
       <p className="kicker">
-        <a href={`#/spar/${lesson.trackId}`}>{track?.title}</a> · {lesson.minutes} minuter
+        <a href={`#/spar/${lesson.trackId}`}>{track?.title}</a> · {t(ui.minutes, { n: lesson.minutes })}
       </p>
       <p>
-        <span className={`badge badge-${lesson.level}`}>{levelTitle(lesson.level)}</span>
+        <span className={`badge badge-${lesson.level}`}>{levelTitle}</span>
       </p>
       <h1>{lesson.title}</h1>
       <p className="lede">{lesson.lede}</p>
+      <LessonVideo video={lesson.video} />
       <Blocks blocks={lesson.blocks} />
       {lesson.sqlExerciseIds?.map((id) => {
-        const exercise = sqlById(id);
+        const exercise = catalog.sql(id);
         return exercise ? <SqlExerciseCard key={id} exercise={exercise} /> : null;
       })}
       {lesson.codeExerciseIds?.map((id) => {
-        const exercise = codeById(id);
+        const exercise = catalog.code(id);
         return exercise ? <CodeExerciseCard key={id} exercise={exercise} /> : null;
       })}
       {lesson.journalIds?.map((id) => {
-        const exercise = journalById(id);
+        const exercise = catalog.journal(id);
         return exercise ? <JournalCard key={id} exercise={exercise} /> : null;
       })}
       {lesson.choiceIds?.map((id) => {
-        const exercise = choiceById(id);
+        const exercise = catalog.choice(id);
         return exercise ? <ChoiceCard key={id} exercise={exercise} /> : null;
       })}
-      <Quiz questionIds={lesson.questionIds} questions={questions} />
+      <Quiz questionIds={lesson.questionIds} questions={catalog.questions} />
       {stats.complete ? (
         <section className="card done">
-          <h2>Lektionen är klar</h2>
+          <h2>{t(ui.lessonDoneTitle)}</h2>
           <p>
-            Quiz: {stats.questionsCorrect} av {stats.questionTotal} rätt.
-            {stats.exerciseTotal > 0 ? ` Övningar: ${stats.exercisesPassed} av ${stats.exerciseTotal}.` : ""}
-            {stats.questionsCorrect < stats.questionTotal ? " Felaktiga frågor ligger under Repetera." : ""}
+            {t(ui.quizScore, { correct: stats.questionsCorrect, total: stats.questionTotal })}
+            {stats.exerciseTotal > 0 ? t(ui.exerciseScore, { passed: stats.exercisesPassed, total: stats.exerciseTotal }) : ""}
+            {stats.questionsCorrect < stats.questionTotal ? t(ui.wrongUnderReview) : ""}
           </p>
           {next ? (
             <a className="btn primary" href={`#/lektion/${next.id}`}>
-              Nästa: {next.title}
+              {t(ui.nextLesson, { title: next.title })}
             </a>
           ) : (
             <a className="btn primary" href="#/">
-              Tillbaka till översikten
+              {t(ui.backOverview)}
             </a>
           )}
         </section>
       ) : (
         <p className="muted">
-          Lektionen markeras klar när alla frågor är besvarade
-          {exerciseIds(lesson).length > 0 ? " och övningarna är rätt" : ""}.
+          {t(ui.lessonPending)}
+          {(lesson.sqlExerciseIds?.length ?? 0) +
+            (lesson.codeExerciseIds?.length ?? 0) +
+            (lesson.journalIds?.length ?? 0) +
+            (lesson.choiceIds?.length ?? 0) >
+          0
+            ? t(ui.lessonPendingExercises)
+            : ""}
+          {t(ui.lessonPendingEnd)}
         </p>
       )}
     </article>
@@ -254,25 +261,24 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
 }
 
 export function ReviewScreen() {
+  const lang = useLang();
+  const catalog = useCatalog();
   const progress = useProgress();
   const [ids] = useState(() =>
     questions.filter((question) => progress.answers[question.id] && !progress.answers[question.id].correct).map((question) => question.id),
   );
   const stillWrong = ids.filter((id) => progress.answers[id] && !progress.answers[id].correct).length;
+  const t = (copy: { sv: string; en: string }, vars?: Record<string, string | number>) => say(lang, copy, vars);
   return (
     <div className="stack">
-      <p className="kicker">Repetera</p>
-      <h1>Frågor att ta om</h1>
+      <p className="kicker">{t(ui.reviewKicker)}</p>
+      <h1>{t(ui.reviewTitle)}</h1>
       {ids.length === 0 ? (
-        <p className="note">Inga missade frågor. När du svarar fel hamnar frågan här tills du svarar rätt.</p>
+        <p className="note">{t(ui.reviewEmpty)}</p>
       ) : (
         <>
-          <p>
-            {stillWrong === 0
-              ? "Alla frågor i den här omgången är rätt. De lämnar listan nästa gång du öppnar Repetera."
-              : `${stillWrong} av ${ids.length} är kvar. Förklaringen visas efter ditt svar.`}
-          </p>
-          <Quiz questionIds={ids} questions={questions} />
+          <p>{stillWrong === 0 ? t(ui.reviewClear) : t(ui.reviewLeft, { left: stillWrong, total: ids.length })}</p>
+          <Quiz questionIds={ids} questions={catalog.questions} />
         </>
       )}
     </div>
@@ -280,52 +286,61 @@ export function ReviewScreen() {
 }
 
 export function MoreScreen() {
+  const lang = useLang();
+  const catalog = useCatalog();
   const progress = useProgress();
   const [armed, setArmed] = useState(false);
   const missed = questions.filter((question) => progress.answers[question.id] && !progress.answers[question.id].correct).length;
+  const t = (copy: { sv: string; en: string }, vars?: Record<string, string | number>) => say(lang, copy, vars);
   return (
     <div className="stack">
-      <p className="kicker">Om Baslinjen</p>
-      <h1>En övningsbok på telefonen</h1>
+      <p className="kicker">{t(ui.aboutKicker)}</p>
+      <h1>{t(ui.aboutTitle)}</h1>
+      <p>{t(ui.aboutBody)}</p>
+      <p>{t(ui.aboutLanguage)}</p>
       <p>
-        Baslinjen är korta lektioner för den som går från förvaltning mot systemekonom och business analyst. Den har inget konto och ingen server. Progress, svit och utkast ligger i webbläsarens localStorage på just den här enheten.
-      </p>
-      <p>
-        {missed > 0 ? `${missed} frågor finns under Repetera. ` : ""}
-        {progress.streak.lastDate ? `Senast aktiv ${formatSwedishDate(progress.streak.lastDate)}.` : "Ingen avklarad övning ännu."}
+        {missed > 0 ? t(ui.missedLine, { n: missed }) : ""}
+        {progress.streak.lastDate ? t(ui.lastActive, { date: formatLongDate(progress.streak.lastDate, lang) }) : t(ui.noneYet)}
       </p>
       <section className="card">
-        <h2>Lägg till på hemskärmen</h2>
-        <p>På iPhone: öppna sidan i Safari, tryck på dela-knappen och välj Lägg till på hemskärmen. Då öppnas Baslinjen utan webbläsarens menyer och fungerar offline efter första besöket.</p>
-        <p>På datorn: installera via webbläsarens ikon i adressfältet, om den erbjuds.</p>
+        <h2>{t(ui.addHome)}</h2>
+        <p>{t(ui.addHomeIphone)}</p>
+        <p>{t(ui.addHomeDesktop)}</p>
       </section>
       <section className="card">
-        <h2>Källor</h2>
+        <h2>{t(ui.sources)}</h2>
         <ul className="sources">
-          {sources.map((source) => (
+          {catalog.sources.map((source) => (
             <li key={source.title}>
               <strong>{source.title}</strong>
               <span>{source.detail}</span>
             </li>
           ))}
         </ul>
-        <p className="muted">Fakta är kontrollerade i december 2026. Regler ändras. Vid ett skarpt bokslut gäller aktuell lag, föreningens kontoplan och den som är ansvarig för redovisningen. Texterna är en introduktion, inte juridisk eller redovisningsrådgivning.</p>
+        <p className="muted">{t(ui.sourcesNote)}</p>
       </section>
       <section className="card">
-        <h2>Nollställ</h2>
-        <p>Tar bort lektioner, svit, quizsvar och kodutkast på den här enheten. Utseendet behålls.</p>
+        <h2>{t(ui.resetTitle)}</h2>
+        <p>{t(ui.resetBody)}</p>
         {armed ? (
           <div className="row">
-            <button className="btn danger" type="button" onClick={() => { resetProgress(); setArmed(false); }}>
-              Ja, ta bort allt
+            <button
+              className="btn danger"
+              type="button"
+              onClick={() => {
+                resetProgress();
+                setArmed(false);
+              }}
+            >
+              {t(ui.resetYes)}
             </button>
             <button className="btn ghost" type="button" onClick={() => setArmed(false)}>
-              Avbryt
+              {t(ui.cancel)}
             </button>
           </div>
         ) : (
           <button className="btn" type="button" onClick={() => setArmed(true)}>
-            Nollställ progress
+            {t(ui.resetButton)}
           </button>
         )}
       </section>
@@ -334,18 +349,18 @@ export function MoreScreen() {
 }
 
 function InstallHint() {
+  const lang = useLang();
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const standalone =
-      window.matchMedia("(display-mode: standalone)").matches ||
-      Boolean((navigator as Navigator & { standalone?: boolean }).standalone);
+      window.matchMedia("(display-mode: standalone)").matches || Boolean((navigator as Navigator & { standalone?: boolean }).standalone);
     const dismissed = localStorage.getItem("baslinjen-install-dismissed") === "1";
     setVisible(!standalone && !dismissed);
   }, []);
   if (!visible) return null;
   return (
     <aside className="note install">
-      <p>På iPhone: dela-knappen i Safari, sedan Lägg till på hemskärmen. Första besöket behöver nät. Sedan finns lektionerna offline.</p>
+      <p>{say(lang, ui.installHint)}</p>
       <button
         className="btn ghost"
         type="button"
@@ -354,7 +369,7 @@ function InstallHint() {
           setVisible(false);
         }}
       >
-        Dölj
+        {say(lang, ui.hide)}
       </button>
     </aside>
   );

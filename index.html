@@ -21,6 +21,8 @@
     <title>Baslinjen</title>
     <script>
       try {
+        var lang = localStorage.getItem("baslinjen-lang");
+        document.documentElement.lang = lang === "en" ? "en" : "sv";
         var raw = localStorage.getItem("baslinjen-progress-v1");
         var theme = "light";
         if (raw) {

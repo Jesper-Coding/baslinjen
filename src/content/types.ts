@@ -25,6 +25,13 @@ export type Lesson = {
   minutes: number;
   lede: string;
   blocks: Block[];
+  /**
+   * Optional lesson video, one file per language.
+   * Paths are relative to the site root, for example `videos/sql-01-select.sv.mp4`.
+   * The player is hidden when the active language has no file.
+   * Videos are not precached by the service worker.
+   */
+  video?: { sv?: string; en?: string };
   sqlExerciseIds?: string[];
   codeExerciseIds?: string[];
   journalIds?: string[];

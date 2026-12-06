@@ -14,9 +14,9 @@ export function previousIsoDate(iso: string): string {
   return date.toISOString().slice(0, 10);
 }
 
-export function formatSwedishDate(iso: string): string {
+export function formatLongDate(iso: string, lang: "sv" | "en"): string {
   const [year, month, day] = iso.split("-").map(Number);
-  return new Intl.DateTimeFormat("sv-SE", {
+  return new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "sv-SE", {
     day: "numeric",
     month: "long",
     year: "numeric",

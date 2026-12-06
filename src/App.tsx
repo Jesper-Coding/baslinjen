@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
-import { tracks } from "./content/index";
+import { useCatalog } from "./catalog";
+import { setLang, useLang } from "./i18n";
 import { setTheme, useProgress, visibleStreak } from "./progress";
 import { Dashboard, LessonScreen, MoreScreen, ReviewScreen, TrackScreen, useMissedCount } from "./screens";
+import { say, ui } from "./ui";
 
 type Route =
   | { name: "home" }
@@ -26,29 +28,38 @@ function useRoute(): Route {
     window.addEventListener("hashchange", onChange);
     return () => window.removeEventListener("hashchange", onChange);
   }, []);
-  useEffect(() => {
-    const title =
-      route.name === "review"
-        ? "Repetera · Baslinjen"
-        : route.name === "more"
-          ? "Om Baslinjen"
-          : route.name === "track"
-            ? "Spår · Baslinjen"
-            : route.name === "lesson"
-              ? "Lektion · Baslinjen"
-              : "Baslinjen";
-    document.title = title;
-    window.scrollTo(0, 0);
-  }, [route]);
   return route;
 }
 
 export function App() {
   const route = useRoute();
+  const lang = useLang();
+  const catalog = useCatalog();
   const progress = useProgress();
   const streak = visibleStreak(progress);
   const missed = useMissedCount();
   const [offline, setOffline] = useState(!navigator.onLine);
+  const t = (copy: { sv: string; en: string }, vars?: Record<string, string | number>) => say(lang, copy, vars);
+
+  useEffect(() => {
+    const title =
+      route.name === "review"
+        ? t(ui.titleReview)
+        : route.name === "more"
+          ? t(ui.titleAbout)
+          : route.name === "track"
+            ? t(ui.titleTrack)
+            : route.name === "lesson"
+              ? t(ui.titleLesson)
+              : t(ui.titleHome);
+    document.title = title;
+    document.documentElement.lang = lang;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", t(ui.metaDescription));
+  }, [route, lang]);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [route]);
 
   useEffect(() => {
     const on = () => setOffline(false);
@@ -71,34 +82,39 @@ export function App() {
           <span>Baslinjen</span>
         </a>
         <div className="header-actions">
-          <p className="streak" title="Dagar i svit, svensk tid">
-            {streak} {streak === 1 ? "dag" : "dagar"}
+          <p className="streak" title={t(ui.streakTitle)}>
+            {streak} {streak === 1 ? t(ui.day) : t(ui.days)}
           </p>
-          <button
-            className="btn ghost theme"
-            type="button"
-            onClick={() => setTheme(progress.theme === "dark" ? "light" : "dark")}
-          >
-            {progress.theme === "dark" ? "Ljust" : "Mörkt"}
+          <div className="lang-switch" role="group" aria-label={t(ui.language)}>
+            <button type="button" className={lang === "sv" ? "on" : ""} aria-pressed={lang === "sv"} onClick={() => setLang("sv")}>
+              SV
+            </button>
+            <button type="button" className={lang === "en" ? "on" : ""} aria-pressed={lang === "en"} onClick={() => setLang("en")}>
+              EN
+            </button>
+          </div>
+          <button className="btn ghost theme" type="button" onClick={() => setTheme(progress.theme === "dark" ? "light" : "dark")}>
+            {progress.theme === "dark" ? t(ui.light) : t(ui.dark)}
           </button>
         </div>
       </header>
-      {offline ? <p className="offline">Du är offline. Lektionerna som redan hämtats finns kvar i telefonen.</p> : null}
+      {offline ? <p className="offline">{t(ui.offline)}</p> : null}
       <div className="shell">
-        <nav className="rail" aria-label="Spår">
+        <nav className="rail" aria-label={t(ui.tracksNav)}>
           <a href="#/" className={route.name === "home" ? "on" : ""}>
-            Hem
+            {t(ui.home)}
           </a>
-          {tracks.map((track) => (
+          {catalog.tracks.map((track) => (
             <a key={track.id} href={`#/spar/${track.id}`} className={route.name === "track" && route.trackId === track.id ? "on" : ""}>
               {track.title}
             </a>
           ))}
           <a href="#/repetera" className={route.name === "review" ? "on" : ""}>
-            Repetera{missed > 0 ? ` (${missed})` : ""}
+            {t(ui.review)}
+            {missed > 0 ? ` (${missed})` : ""}
           </a>
           <a href="#/mer" className={route.name === "more" ? "on" : ""}>
-            Om
+            {t(ui.about)}
           </a>
         </nav>
         <main className="main" id="innehall">
@@ -109,15 +125,16 @@ export function App() {
           {route.name === "more" ? <MoreScreen /> : null}
         </main>
       </div>
-      <nav className="tabbar" aria-label="Meny">
+      <nav className="tabbar" aria-label={t(ui.menu)}>
         <a href="#/" className={route.name === "home" ? "on" : ""}>
-          Hem
+          {t(ui.home)}
         </a>
         <a href="#/repetera" className={route.name === "review" ? "on" : ""}>
-          Repetera{missed > 0 ? ` ${missed}` : ""}
+          {t(ui.review)}
+          {missed > 0 ? ` ${missed}` : ""}
         </a>
         <a href="#/mer" className={route.name === "more" ? "on" : ""}>
-          Om
+          {t(ui.about)}
         </a>
       </nav>
     </div>

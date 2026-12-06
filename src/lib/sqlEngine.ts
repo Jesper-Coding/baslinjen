@@ -1,6 +1,8 @@
 import initSqlJs from "sql.js";
 import wasmUrl from "sql.js/dist/sql-wasm.wasm?url";
 import { SEED_SQL } from "../content/database";
+import type { Lang } from "../i18n";
+import { say, ui } from "../ui";
 import { executeSelect, gradeQuery, isReadOnlySelect, type SqlGrade, type Table } from "./sqlGrade";
 
 let loading: ReturnType<typeof initSqlJs> | null = null;
@@ -21,19 +23,19 @@ async function withDatabase<T>(fn: (db: import("sql.js").Database) => T): Promis
   }
 }
 
-export async function checkSql(userSql: string, solutionSql: string, orderMatters: boolean): Promise<SqlGrade> {
-  return withDatabase((db) => gradeQuery(db, userSql, solutionSql, orderMatters));
+export async function checkSql(userSql: string, solutionSql: string, orderMatters: boolean, lang: Lang = "sv"): Promise<SqlGrade> {
+  return withDatabase((db) => gradeQuery(db, userSql, solutionSql, orderMatters, lang));
 }
 
-export async function runSelect(sql: string): Promise<{ ok: true; table: Table } | { ok: false; message: string }> {
+export async function runSelect(sql: string, lang: Lang = "sv"): Promise<{ ok: true; table: Table } | { ok: false; message: string }> {
   if (!isReadOnlySelect(sql)) {
-    return { ok: false, message: "Skriv en enda SELECT. Övningsdatabasen går inte att ändra." };
+    return { ok: false, message: say(lang, ui.sqlRunOnly) };
   }
   try {
     const table = await withDatabase((db) => executeSelect(db, sql));
     return { ok: true, table };
   } catch (error) {
-    const detail = error instanceof Error ? error.message : "Okänt fel";
-    return { ok: false, message: `SQLite förstod inte frågan: ${detail}` };
+    const detail = error instanceof Error ? error.message : say(lang, ui.unknownError);
+    return { ok: false, message: say(lang, ui.sqlSyntax, { detail }) };
   }
 }
