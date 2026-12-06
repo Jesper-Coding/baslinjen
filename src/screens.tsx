@@ -75,6 +75,11 @@ export function Dashboard() {
         </a>
       </section>
       <InstallHint />
+      <a className="card sim-case" href="#/simulering">
+        <p className="kicker">{t(ui.simKicker)}</p>
+        <h2>{t(ui.sim)}</h2>
+        <p>{t(ui.simDashboard)}</p>
+      </a>
       <div className="track-grid">
         {catalog.tracks.map((track) => {
           const list = catalog.lessonsFor(track.id);
