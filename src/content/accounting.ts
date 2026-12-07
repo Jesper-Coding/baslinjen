@@ -401,6 +401,7 @@ export const accountingLessons: Lesson[] = [
     trackId: "redovisning",
     level: "nyborjare",
     title: "Debet, kredit och lika belopp",
+    video: { sv: "videos/red-01-debet.sv.mp4" },
     minutes: 6,
     lede: "Varje affärshändelse bokförs på minst två konton, och sidorna ska vara lika.",
     blocks: [
