@@ -1,5 +1,6 @@
 import { accountingLessons, accountingQuestions, journalExercises } from "./accounting";
 import { usJournalExercises, usLessons, usQuestions } from "./accounting-us";
+import { reskontraJournals, reskontraLessons, reskontraQuestions } from "./reskontra";
 import { aiLessons, aiQuestions, choiceExercises } from "./ai";
 import { analysisLessons, analysisQuestions } from "./analysis";
 import { codeExercises, programmingLessons, programmingQuestions } from "./programming";
@@ -32,6 +33,13 @@ export const tracks: Track[] = [
     blurb: "Aktiebolag, enskild firma och förening: BAS, moms, löner, lager, avskrivning, periodisering och bokslut enligt K2 eller K3.",
   },
   {
+    id: "reskontra",
+    title: "Reskontra",
+    kicker: "Kund och leverantör",
+    blurb:
+      "Kundreskontra och leverantörsreskontra i ett påhittat handelsbolag: faktura, moms, betalning, kredit, ränta och avstämning mot 1510 och 2440. Svensk praxis och BAS.",
+  },
+  {
     id: "redovisning-usa",
     title: "Redovisning USA",
     kicker: "US GAAP",
@@ -55,6 +63,7 @@ export const lessons: Lesson[] = [
   ...sqlLessons,
   ...programmingLessons,
   ...accountingLessons,
+  ...reskontraLessons,
   ...analysisLessons,
   ...aiLessons,
   ...usLessons,
@@ -64,12 +73,13 @@ export const questions: Question[] = [
   ...sqlQuestions,
   ...programmingQuestions,
   ...accountingQuestions,
+  ...reskontraQuestions,
   ...analysisQuestions,
   ...aiQuestions,
   ...usQuestions,
 ];
 
-journalExercises.push(...usJournalExercises);
+journalExercises.push(...usJournalExercises, ...reskontraJournals);
 
 export { sqlExercises, codeExercises, journalExercises, choiceExercises };
 
@@ -180,5 +190,20 @@ export const sources = [
     title: "US GAAP",
     detail:
       "FASB Accounting Standards Codification är källan för icke-statlig US GAAP. Lektionerna nämner bland annat ASC 230, 326, 330, 360, 606, 810 och 842. Exempelkontoplanen är påhittad. Det finns ingen nationell kontoplan som BAS. Beloppen är hela dollar. Sales tax, MACRS, bonus depreciation, nexus-trösklar och den federala bolagsskattesatsen är skatteregler och kan ändras. SOX gäller i huvudsak bolag som rapporterar till SEC.",
+  },
+  {
+    title: "Reskontra i BAS 2026",
+    detail:
+      "Kontonamn i reskontraspåret följer BAS 2026, bland annat 1510, 1511, 1519, 1930, 2429, 2440, 2441, 2611, 2641, 2995, 3001, 3590, 3740, 3950, 4010, 5020, 6110, 6351, 6352, 6540, 8313, 8422 och 1790. 1510 och 2440 är gruppkonton. Många bolag bokför på underkontot 1511 respektive 2441. Övningarna använder 1510 och 2440, på samma sätt som de andra svenska lektionerna. Följ bolagets kontoplan.",
+  },
+  {
+    title: "Kundförlust och moms",
+    detail:
+      "Skatteverket: utgående moms får minskas när en kundförlust är konstaterad, inte när fordran bara är osäker. Minskningen görs med samma momssats som den ursprungliga fakturan, i den period förlusten konstateras, och förutsätter att momsen har redovisats. En tvist om priset kräver en ändringsfaktura. Skatteverket beskriver också ett fall där en skuld i praktiken inte går att driva in, bland annat om fakturan understiger 1 000 kronor och minst åtta månader har gått. De villkoren kan ändras. Kontrollera dem innan momsen minskas. Spåret använder faktureringsmetoden.",
+  },
+  {
+    title: "Dröjsmålsränta och inkasso",
+    detail:
+      "Räntelagen (1975:635) 6 och 9 §§: om ingen annan ränta gäller är dröjsmålsräntan referensräntan plus 8 procentenheter. Riksbanken fastställer referensräntan varje kalenderhalvår. För 1 juli–31 december 2026 är den 2,00 procent, så den lagstadgade räntan i exemplet är 10 procent. Kontrollera halvåret du räknar. Exemplet delar med 365 dagar. Lag (1981:739) om ersättning för inkassokostnader m.m. sätter tak på 60 kronor för en avtalad påminnelse, 180 kronor för ett inkassokrav och 170 kronor för en amorteringsplan. Mellan näringsidkare är förseningsersättningen 450 kronor, och de lägre avgifterna får då bara tas ut till den del de överstiger 450 kronor. 450 kronor gäller inte mot en konsument. Beloppen står i lagen och kan ändras.",
   },
 ];

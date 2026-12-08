@@ -232,12 +232,14 @@ code {
 .track-sql { --track: #0e6b52; }
 .track-programmering { --track: #b85a2a; }
 .track-redovisning { --track: #1e4d6b; }
+.track-reskontra { --track: #0c5c63; }
 .track-redovisning-usa { --track: #8a3d4a; }
 .track-analys { --track: #6d5a28; }
 .track-ai { --track: #3d4a7a; }
 html[data-theme="dark"] .track-sql { --track: #8fd0b4; }
 html[data-theme="dark"] .track-programmering { --track: #e3a06a; }
 html[data-theme="dark"] .track-redovisning { --track: #8eb4d4; }
+html[data-theme="dark"] .track-reskontra { --track: #8ecfd4; }
 html[data-theme="dark"] .track-redovisning-usa { --track: #e7a8b4; }
 html[data-theme="dark"] .track-analys { --track: #d7c48a; }
 html[data-theme="dark"] .track-ai { --track: #b7c0ea; }

@@ -16,7 +16,7 @@ export default defineConfig(({ command }) => {
         name: "Baslinjen",
         short_name: "Baslinjen",
         description:
-          "Korta lektioner i SQL, programmering och redovisning. Fungerar offline på iPhone och dator.",
+          "Korta lektioner i SQL, programmering, redovisning och reskontra. Fungerar offline på iPhone och dator.",
         lang: "sv",
         dir: "ltr",
         start_url: base,
@@ -46,7 +46,7 @@ export default defineConfig(({ command }) => {
         ],
       },
       workbox: {
-        cacheId: "baslinjen-v4",
+        cacheId: "baslinjen-v5",
         globPatterns: ["**/*.{js,css,html,svg,png,wasm,woff2,webmanifest,ico}"],
         globIgnores: ["**/node_modules/**/*", "**/videos/**", "**/*.{mp4,webm,mov,m4v}"],
         navigateFallback: "index.html",

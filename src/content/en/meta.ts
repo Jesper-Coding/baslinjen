@@ -31,6 +31,12 @@ export const tracksEn: Record<string, { title: string; kicker: string; blurb: st
     blurb:
       "Limited companies, sole traders and cooperatives: the BAS chart, VAT (moms), payroll, inventory, depreciation, accruals and the close under K2 or K3.",
   },
+  reskontra: {
+    title: "Subsidiary ledgers (reskontra)",
+    kicker: "Customers and suppliers",
+    blurb:
+      "Customer and supplier ledgers in a fictional Swedish trading company: invoice, VAT (moms), payment, credit notes, interest and reconciliation to 1510 and 2440. Swedish practice and the BAS chart.",
+  },
   "redovisning-usa": {
     title: "Accounting USA (US GAAP)",
     kicker: "US GAAP",
@@ -118,6 +124,21 @@ export const sourcesEn: Record<string, { title: string; detail: string }> = {
     title: "US GAAP",
     detail:
       "The FASB Accounting Standards Codification is the source of nongovernmental US GAAP. The lessons mention, among others, ASC 230, 326, 330, 360, 606, 810 and 842. The example chart of accounts is fictional. There is no national chart the way BAS is one. Amounts are whole dollars. Sales tax, MACRS, bonus depreciation, nexus thresholds and the federal corporate tax rate are tax rules and can change. SOX applies mainly to companies that report to the SEC.",
+  },
+  "Reskontra i BAS 2026": {
+    title: "Subsidiary ledgers in BAS 2026",
+    detail:
+      "Account names in the subsidiary-ledger track follow BAS 2026, including 1510, 1511, 1519, 1930, 2429, 2440, 2441, 2611, 2641, 2995, 3001, 3590, 3740, 3950, 4010, 5020, 6110, 6351, 6352, 6540, 8313, 8422 and 1790. 1510 and 2440 are group accounts. Many companies post to detail account 1511 and 2441. The exercises use 1510 and 2440, in the same way as the other Swedish lessons. Follow the company's chart of accounts.",
+  },
+  "Kundförlust och moms": {
+    title: "Customer losses and VAT",
+    detail:
+      "The Swedish Tax Agency (Skatteverket): output VAT may be reduced when a customer loss is confirmed, not when the receivable is only doubtful. The reduction uses the same VAT rate as the original invoice, in the period the loss is confirmed, and it requires that the VAT has been reported. A dispute about the price needs an adjustment invoice. The agency also describes a case where a debt is practically impossible to collect, including when the invoice is below 1,000 kronor and at least eight months have passed. Those conditions can change. Check them before the VAT is reduced. The track uses the invoice method (fakturametoden).",
+  },
+  "Dröjsmålsränta och inkasso": {
+    title: "Late-payment interest and debt collection",
+    detail:
+      "Sections 6 and 9 of the Swedish Interest Act (räntelagen, 1975:635): if no other interest applies, late-payment interest is the reference rate plus 8 percentage points. The Riksbank sets the reference rate every calendar half-year. For 1 July–31 December 2026 it is 2.00 percent, so the statutory rate in the example is 10 percent. Check the half-year you are calculating. The example divides by 365 days. The 1981:739 Act on compensation for debt-collection costs caps an agreed reminder at 60 kronor, a collection demand at 180 kronor and an amortisation plan at 170 kronor. Between traders the late-payment compensation is 450 kronor, and the lower fees may then be charged only to the extent they exceed 450 kronor. 450 kronor does not apply against a consumer. The amounts are in the statute and can change.",
   },
 };
 

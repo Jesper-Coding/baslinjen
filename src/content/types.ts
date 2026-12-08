@@ -1,4 +1,4 @@
-export type TrackId = "sql" | "programmering" | "redovisning" | "redovisning-usa" | "analys" | "ai";
+export type TrackId = "sql" | "programmering" | "redovisning" | "reskontra" | "redovisning-usa" | "analys" | "ai";
 
 export type LevelId = "nyborjare" | "mellan" | "avancerad";
 

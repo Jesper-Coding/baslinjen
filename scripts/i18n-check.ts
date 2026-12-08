@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { SEED_SQL } from "../src/content/database";
 import { accountingLessonsEn, accountingQuestionsEn, journalExercisesEn } from "../src/content/en/accounting";
 import { usJournalExercisesEn, usLessonsEn, usQuestionsEn } from "../src/content/en/accounting-us";
+import { reskontraJournalExercisesEn, reskontraLessonsEn, reskontraQuestionsEn } from "../src/content/en/reskontra";
 import { aiLessonsEn, aiQuestionsEn, choiceExercisesEn } from "../src/content/en/ai";
 import { analysisLessonsEn, analysisQuestionsEn } from "../src/content/en/analysis";
 import { levelsEn, sourcesEn, tablesEn, tracksEn } from "../src/content/en/meta";
@@ -27,6 +28,7 @@ const lessonEn: Record<string, LessonText> = {
   ...sqlLessonsEn,
   ...programmingLessonsEn,
   ...accountingLessonsEn,
+  ...reskontraLessonsEn,
   ...usLessonsEn,
   ...analysisLessonsEn,
   ...aiLessonsEn,
@@ -35,6 +37,7 @@ const questionEn: Record<string, QuestionText> = {
   ...sqlQuestionsEn,
   ...programmingQuestionsEn,
   ...accountingQuestionsEn,
+  ...reskontraQuestionsEn,
   ...usQuestionsEn,
   ...analysisQuestionsEn,
   ...aiQuestionsEn,
@@ -129,6 +132,20 @@ const KEEP_TOKENS = [
   "1930",
   "2440",
   "1510",
+  "1511",
+  "1519",
+  "1790",
+  "2429",
+  "2441",
+  "2995",
+  "3590",
+  "3740",
+  "3950",
+  "4010",
+  "6351",
+  "6352",
+  "8313",
+  "8422",
   "6540",
   "6110",
   "K3",
@@ -342,7 +359,7 @@ export function checkTranslations(check: (name: string, ok: boolean, detail?: st
     });
   }
 
-  const journalEn = { ...journalExercisesEn, ...usJournalExercisesEn };
+  const journalEn = { ...journalExercisesEn, ...usJournalExercisesEn, ...reskontraJournalExercisesEn };
   keysMatch("verifikation", journalExercises.map((exercise) => exercise.id), journalEn);
   for (const exercise of journalExercises) {
     const en: JournalText | undefined = journalEn[exercise.id];
@@ -399,7 +416,7 @@ export function checkTranslations(check: (name: string, ok: boolean, detail?: st
 
   const vite = readFileSync(new URL("../vite.config.ts", import.meta.url), "utf8");
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  check("service worker-cache är baslinjen-v4", vite.includes('cacheId: "baslinjen-v4"'));
+  check("service worker-cache är baslinjen-v5", vite.includes('cacheId: "baslinjen-v5"'));
   check("videor precachas inte", vite.includes("**/videos/**") && vite.includes("mp4") && vite.includes("navigateFallbackDenylist"));
   check("html lang läser baslinjen-lang", html.includes("baslinjen-lang") && html.includes("document.documentElement.lang"));
 
