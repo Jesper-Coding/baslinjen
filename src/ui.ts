@@ -35,14 +35,14 @@ export const ui = {
   titleTrack: tx("Spår · Baslinjen", "Track · Baslinjen"),
   titleLesson: tx("Lektion · Baslinjen", "Lesson · Baslinjen"),
   metaDescription: tx(
-    "Baslinjen är korta lektioner i SQL, programmering och redovisning. Fungerar på iPhone och dator, även offline.",
-    "Baslinjen is short lessons in SQL, programming and accounting. It works on iPhone and computer, including offline.",
+    "Baslinjen är korta lektioner i SQL, programmering, redovisning och reskontra. Fungerar på iPhone och dator, även offline.",
+    "Baslinjen is short lessons in SQL, programming, accounting and subsidiary ledgers (reskontra). It works on iPhone and computer, including offline.",
   ),
   kickerGoal: tx("Mot systemekonom", "Toward systems accountant (systemekonom)"),
   welcome: tx("Välkommen.", "Welcome."),
   hero: tx(
-    "Korta pass i SQL, programmering, redovisning för Sverige och USA, analys och AI. Allt sparas i den här enheten. Ingen inloggning.",
-    "Short sessions in SQL, programming, accounting for Sweden and the US, analysis and AI. Everything is saved on this device. No sign-in.",
+    "Korta pass i SQL, programmering, redovisning för Sverige och USA, reskontra, analys och AI. Allt sparas i den här enheten. Ingen inloggning.",
+    "Short sessions in SQL, programming, accounting for Sweden and the US, subsidiary ledgers (reskontra), analysis and AI. Everything is saved on this device. No sign-in.",
   ),
   dayStreak: tx("dag i svit", "day streak"),
   daysStreak: tx("dagar i svit", "day streak"),
